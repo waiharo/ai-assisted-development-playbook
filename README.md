@@ -1,1 +1,44 @@
-# ai-assisted-development-playbook
+# AI-Assisted Software Development Playbook
+
+A practical operating framework for building reliable, scalable software with AI coding agents.
+
+**Current edition:** v1.1 (December 1, 2026). **Canonical source:** [PLAYBOOK.md](PLAYBOOK.md).
+
+## Start here
+
+1. Read [PLAYBOOK.md](PLAYBOOK.md), which contains the full framework, mental models, examples, checklists and Templates A–N.
+2. Use Part II of the playbook for copy-ready templates. They intentionally live in the master document until standalone templates have been reviewed for a future edition.
+3. Review [CHANGELOG.md](CHANGELOG.md) for changes between editions and [docs/roadmap.md](docs/roadmap.md) for planned improvements.
+4. For changes, follow [CONTRIBUTING.md](CONTRIBUTING.md) and the guardrails in [AGENTS.md](AGENTS.md).
+
+## Repository map
+
+| Path | Purpose |
+| --- | --- |
+| `PLAYBOOK.md` | **Only authoritative, editable master** of the playbook |
+| `CHANGELOG.md` | Human-readable version history |
+| `AGENTS.md` | AI-agent editing instructions and safe boundaries |
+| `CONTRIBUTING.md` | Small-change, review and release workflow |
+| `STATUS.md` | Current publication state and immediate next actions |
+| `docs/decisions/` | Why key editorial and repository decisions were taken |
+| `docs/roadmap.md` | Future improvements, not promises |
+| `docs/release-notes/` | Human-reviewed release summaries |
+| `scripts/` | Offline validation and release helpers |
+| `tests/` | Structural checks against the approved content |
+| `.github/workflows/` | Continuous integration validation |
+| `release-assets/` | **Local-only, Git-ignored** PDF, Word and Markdown release attachments |
+
+## Version control and releases
+
+- `main` contains the approved current edition. Proposed changes should use a topic branch and pull request.
+- The history includes distinct import commits for v1.0 and v1.1. GitHub tags and a published v1.1 Release are planned separately; do not assume they exist until verified.
+- Only `PLAYBOOK.md` is edited. PDF and Word are release artifacts and should not be committed as competing sources.
+- A GitHub Release should link to its matching tag and attach reviewed Markdown, PDF and Word editions.
+- Run `python scripts/validate_playbook.py` and `python -m unittest discover -s tests -v` before opening a PR.
+- See [docs/PUBLISHING.md](docs/PUBLISHING.md) for creation, tagging and release publication instructions.
+
+## Licensing and attribution
+
+**No public reuse license has been selected.** Until a license is approved, no permission to reuse beyond applicable law should be assumed. See [docs/decisions/0002-license-pending.md](docs/decisions/0002-license-pending.md).
+
+The playbook includes attributions to GitLab's AI-assisted development handbook, the Dave Farley and EXACT Coding interviews supplied for the research, and the `n8n-job-monitor` case study. This is an independent synthesis, not an official GitLab publication.

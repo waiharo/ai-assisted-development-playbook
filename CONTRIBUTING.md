@@ -1,0 +1,38 @@
+# Contributing
+
+This is a documentation-first repository. Contributions should improve practical correctness, clarity, inspectability or reuse.
+
+## Proposed change workflow
+
+1. Open an issue or write a short proposal describing the problem and desired outcome.
+2. Identify which sections of `PLAYBOOK.md` are affected and give one concrete example if possible.
+3. Create a branch such as `docs/improve-review-gates` or `fix/broken-reference`.
+4. Edit the **canonical Markdown only**, preserving surrounding structure and citations.
+5. Run the offline validation and tests:
+
+   ```bash
+   python scripts/validate_playbook.py
+   python -m unittest discover -s tests -v
+   ```
+
+6. Open a PR using the provided template. Explain what changed, why, how it was verified and whether the change alters accepted principles.
+7. Merge only after review and passing checks. Use separate approval for licensing, visibility and publication decisions.
+
+## Editorial standards
+
+- Prefer simple, direct language; expand unfamiliar acronyms on first use.
+- Keep a single authoritative definition; cross-reference rather than duplicate where practical.
+- Preserve source attribution and functional hyperlinks.
+- Mark examples as illustrative and do not represent unsupported claims as verified findings.
+- Prioritize clarity, small changes and proportionate ceremony over framework proliferation.
+
+## Versioning
+
+- Fix: Typo, clarification or broken link that does not materially change guidance.
+- Minor: New or expanded sections, worked examples, or templates compatible with existing principles.
+- Major: Substantial changes to the framework or document organization.
+- Releases are deliberately approved and tagged; ordinary commits do not imply a publication.
+
+## Release artifacts
+
+PDF, DOCX and Markdown attachments are published with GitHub Releases, not maintained as duplicate editable sources in the repo. See `docs/PUBLISHING.md`.

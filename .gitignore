@@ -1,0 +1,17 @@
+# Publication assets are attached to GitHub Releases, not source commits
+release-assets/
+*.pdf
+*.docx
+
+# Temporary/local files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
