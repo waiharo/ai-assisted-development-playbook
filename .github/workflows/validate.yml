@@ -1,0 +1,21 @@
+name: Validate playbook
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Validate document structure
+        run: python3 scripts/validate_playbook.py
+      - name: Run repository guardrail tests
+        run: python3 -m unittest discover -s tests -v
