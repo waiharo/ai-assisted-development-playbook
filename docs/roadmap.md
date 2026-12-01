@@ -6,7 +6,7 @@ The current goal is to publish and maintain one well-reviewed playbook. Proposed
 
 - [x] Create private GitHub repository under `waiharo`
 - [x] Import verified v1.0 and v1.1 source revisions
-- [ ] Verify the GitHub Actions validation on `main`
+- [x] Verify the GitHub Actions validation on `main`
 - [ ] Create annotated version tags and publish the v1.1 GitHub Release with reviewed PDF, Word and Markdown attachments
 
 ## Candidate improvements for v1.2 and later
