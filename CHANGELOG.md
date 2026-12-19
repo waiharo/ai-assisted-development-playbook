@@ -2,6 +2,16 @@
 
 This file records approved **document editions**, not every repository maintenance commit. Historical document dates are preserved from the supplied playbooks; Git commit timestamps reflect the later import.
 
+## [1.2] - Unreleased
+
+Proposed source edition dated 2026-12-19. Publication requires a separate review and release decision.
+
+- Added a sixth coordination capability, four proportionate development operating models and explicit information ownership.
+- Expanded issue lifecycle, dependency and claim handling, session continuity and remote recovery, merge/release controls and workflow acceptance evidence.
+- Added a separate six-stage development process roadmap, coordination-readiness questions and a worked Speaking Coach handoff design case.
+- Retained the v1.1 foundations, nine phases, four maturity dimensions and Templates A–N; extended selected templates and added O–R.
+- Reconciled the verified v1.1 release pointers and updated the repository's structural validation for the proposed edition.
+
 ## [1.1] - 2026-12-01
 
 - Added an agent harness framework: context, enforceable constraints and maintenance.

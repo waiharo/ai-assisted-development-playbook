@@ -1,21 +1,16 @@
 # Repository status
 
-**As of:** 2026-12-01 (Africa/Nairobi)
+**As of:** 2026-12-19 (Africa/Nairobi)
 
-- **Canonical document:** `PLAYBOOK.md`, imported from the supplied v1.1 Markdown source.
-- **Version history:** Separate v1.0 and v1.1 import commits are preserved in Git history. GitHub tags and Release publication are pending.
-- **Validation:** The repository validation and four tests passed locally, on PR #1, and in the main-branch GitHub Actions push run.
-- **Release assets:** Original reviewed v1.1 PDF, Word and Markdown copied into the local Git-ignored `release-assets/v1.1/` staging directory.
-- **GitHub status:** Private repository populated on `main` through merged PR #1; GitHub Actions passed. Version tags and the GitHub Release remain pending.
+- **Canonical document in this tree:** `PLAYBOOK.md`, v1.2 source edition proposed through a topic branch and PR. The authoritative approved source is the default branch.
+- **Latest verified published edition:** [v1.1](https://github.com/waiharo/ai-assisted-development-playbook/releases/tag/v1.1), published December 1, 2026 with Markdown, Word and PDF assets. Historical source revisions remain in Git.
+- **Proposed change:** [v1.2 implementation plan](docs/plans/v1.2-hybrid-development.md). Use the live PR and its CI for review progress, test status and head evidence; the plan describes scope and acceptance.
+- **Release assets:** v1.2 assets are pending separate approval, generation and visual review from the approved canonical source. No v1.2 tag or release is created by an edition change.
 
-## Next steps
+## Next publication actions
 
-1. Completed: verified the GitHub `main` branch contains the approved v1.1 source and supporting files.
-2. Completed: GitHub Actions passed on the merged `main` branch.
-3. Create version tags and attach the reviewed release assets to the `v1.1` GitHub Release when release tooling is available.
-4. Decide on licensing and later public visibility separately; do not assume public-release permission.
+1. Review the proposed v1.2 changes and actual PR checks, and approve merge under the repository policy.
+2. After merge and separate publication authorization, generate and review matching Markdown, Word and PDF assets and publish the verified v1.2 release.
+3. Reconcile release links and source status against actual GitHub records, and keep v1.1 history intact.
 
-## Pending, not blocking for private repository setup
-
-- Licensing decision (see `docs/decisions/0002-license-pending.md`).
-- Automatic PDF/Word generation from Markdown and standalone copy-ready templates; both deferred to the roadmap.
+Licensing and public visibility remain separate decisions. Automatic publication and standalone generated templates remain future candidates. See [the roadmap](docs/roadmap.md) and [publishing guide](docs/PUBLISHING.md).
