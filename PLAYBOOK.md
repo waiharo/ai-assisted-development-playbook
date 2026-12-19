@@ -2,9 +2,12 @@
 
 ## A practical operating playbook for reliable, scalable projects
 
-**Version:** 1.1  
-**Updated:** December 1, 2026  
-**Audience:** Founders, product owners, non-technical builders, developers, and teams working with AI coding agents  
+**Version:** 1.2
+
+**Updated:** December 19, 2026
+
+**Audience:** Founders, product owners, non-technical builders, developers, and teams working with AI coding agents
+
 **Applies to:** Codex, Claude Code, GitHub Copilot, n8n automation projects, Python applications, web applications, and similar agent-assisted workflows
 
 > **Operating principle:** Optimize for *verified, useful progress* rather than code generation speed. Humans own intent and high-impact decisions; agents perform bounded work; automated checks supply evidence of correctness.
@@ -16,29 +19,31 @@
 - **Starting a new project?** Use Sections 1–4, the minimum repository tree, and Templates A–C.
 - **Building a new feature?** Follow Sections 5–7 and Templates D–E, then the Definition of Done.
 - **Preparing for production?** Use Sections 7–10, Templates F–I and K–N, and both readiness scorecards.
-- **Restarting an agent session?** Read `STATUS.md`, the active spec, recent evidence, and the relevant handoff.
+- **Coordinating a growing project?** Choose a model in Section 1, define work ownership in Sections 2–3, and apply Templates O–P.
+- **Restarting an agent session?** Read `STATUS.md`, the authoritative work record, the active spec and latest evidence; use Section 9 and Template Q.
 
 The following are *recommended practices*, not mandatory bureaucracy. Scale the process to the risk and complexity of the task.
 
-**What changed in v1.1:** Added the harness model (context + enforceable constraints + maintenance); characterization and golden-fixture tests; a CI enforcement baseline; independent adversarial review; a four-dimensional repository-maturity gate; phase-specific agent roles; a lightweight learning log; repository maintenance; and templates K–N. The example-mapping and acceptance-test-first foundations remain intact.
+**What changed in v1.2:** Adds a coordination capability, four development operating models, explicit ownership of work records, task selection and issue lifecycle, review and recovery controls, a separate development process roadmap, and Templates O–R. Retains the v1.1 harness, example mapping, acceptance-test-first development, nine phases and risk-based autonomy.
 
 ## Guide at a glance
 
 | Part | Contents | Use it when |
 | --- | --- | --- |
 | **I — Operating framework** | Principles, repository design, development loop, tests, safety, and continuity | Designing or improving your delivery process |
-| **II — Copy-ready templates** | README, AGENTS, STATUS, specs, tests, ADRs, runbooks, PRs, review, CI, maintenance | Starting a repo or instructing an agent |
+| **II — Copy-ready templates** | README, AGENTS, STATUS, specs, tests, ADRs, runbooks, PRs, review, CI, maintenance, coordination and recovery | Starting a repo or instructing an agent |
 | **III — Adoption guide** | Rollout plan, anti-patterns, readiness and maturity scorecards, glossary | Applying the framework over time |
 
 # Part I — The operating framework
 
 ## 1. The one-page model
 
-A reliable AI-assisted development process has five capabilities:
+A reliable AI-assisted development process has six capabilities:
 
-| Capability | Question to answer | Required repository asset |
+| Capability | Question to answer | Typical asset or record |
 | --- | --- | --- |
 | **Understand** | What problem are we solving, and what matters? | `README.md`, `docs/`, `specs/` |
+| **Coordinate** | Which approved work is ready, who owns it, and what blocks progress? | Task brief or backlog, milestones and workflow status as needed |
 | **Execute** | What may the agent change, and how should it work? | `AGENTS.md`, task brief, canonical source |
 | **Verify** | How can we independently tell if it works? | `tests/`, fixtures, CI, acceptance criteria |
 | **Operate** | How is the system released, observed, and recovered? | `operations/`, deployment controls |
@@ -47,9 +52,9 @@ A reliable AI-assisted development process has five capabilities:
 **The operating loop**
 
 ```text
-UNDERSTAND → EXAMPLES → TESTABLE SPEC → PLAN → IMPLEMENT
-      ↑                                   ↓
-      └── LEARN ← OPERATE ← RELEASE ← VERIFY
+UNDERSTAND → EXAMPLES → TESTABLE SPEC → PLAN / COORDINATE
+      ↑                                         ↓
+    LEARN ← OPERATE ← RELEASE ← VERIFY ← IMPLEMENT
 ```
 
 **The short version:** One behavior at a time: agree on examples, make a test that detects the missing behavior, implement, verify, review, commit, and update relevant project knowledge.
@@ -58,11 +63,26 @@ UNDERSTAND → EXAMPLES → TESTABLE SPEC → PLAN → IMPLEMENT
 
 | Role | Owns | Can delegate |
 | --- | --- | --- |
-| **Human product owner / domain expert** | The outcome, business rules, acceptable risk, acceptance of behavior | Example generation, draft specs, exploratory research |
-| **AI coding agent** | Bounded implementation, test execution, diagnosis, draft documentation | Subtasks within approved permissions |
+| **Human product owner / domain expert** | The outcome, priorities, business rules, acceptable risk, acceptance of behavior and significant decisions | Example generation, draft specs, exploratory research, routine coordination |
+| **AI coding agent** | Bounded implementation, test execution, diagnosis, draft documentation and authorized work-record updates | Subtasks within approved permissions |
 | **Independent controls** | Gatekeeping through tests, permissions, CI, protected branches, and release approval | Mechanical checks, audit logs, comparison to approved criteria |
 
 For a solo founder, one person may fulfill the product-owner and reviewer roles. Independence then comes from preapproved tests, isolated environments, automated checks, and, for high-risk changes, outside review.
+
+### Four development operating models
+
+**AI-native execution** organizes the engineering work around agents with durable context, bounded permissions, tests, and review. **GitHub-native work management** organizes work around repository issues, relationships, milestones, pull requests (PRs), and Projects. A project may use both. GitHub is the reference implementation in this guide; other trackers, GitLab, or repository-based task records can meet the same needs.
+
+| Model | Suitable work | Minimum coordination | Trade-off |
+| --- | --- | --- | --- |
+| 1 — AI-first | Disposable experiments, proofs of concept, small scripts | Task brief and a concise local checkpoint; Git for changes worth retaining | Low setup; reconstructing priorities and work state becomes expensive as work grows |
+| 2 — AI-native with lightweight tracking | Maintained skills, automations, internal tools | AI-ready repository, small issue backlog or versioned task list, PRs and checks where useful | Easy to maintain; limited roadmap and dependency visibility |
+| 3 — Integrated hybrid | Long-lived products, integrations, dependencies, multiple releases or frequent handoffs | One live issue tracker, milestones and a shared Project or equivalent, PRs, CI and explicit ownership | More setup and coordination; gains visibility, continuity and traceability |
+| 4 — Highly automated hybrid | Mature workflows with recurring coordination or parallel work that warrants investment | Model 3 plus tested automation, bounded delegated execution, explicit concurrency controls as needed | Added permissions, cost and recovery complexity; justify automation with evidence |
+
+Use the least complex model that covers the project's current needs. Model 1 is a poor fit when work needs reliable release coordination or audit history. Model 3 is disproportionate for uncommitted prototypes with constantly changing scope. Model 4 requires demonstrated stable controls and operational ownership. Model selection does not grant permission to take a higher-risk action. A solo founder can use Model 3 with one coding agent and lightweight triage. Templates O and P and Section 11 explain how to adopt and evolve the model.
+
+For a hybrid project, the owner establishes intent and priorities; agents carry out authorized work; the tracker records decisions, work ownership and progress; versioned source, checks and reviews provide independent evidence. Use the tracker directly rather than duplicating its backlog in the repository or a conversation.
 
 ## 2. Seven foundational principles
 
@@ -73,6 +93,27 @@ For a solo founder, one person may fulfill the product-owner and reviewer roles.
 5. **Make small, reversible changes.** Favor one coherent behavior per iteration and reviewable pull requests over sweeping rewrites.
 6. **Trust evidence, not completion claims.** A green test is evidence only for what that test actually covers. Review security, maintainability, data integrity, and operations separately.
 7. **Grant autonomy in proportion to risk.** Documentation changes and isolated prototypes are not the same as production migrations, payment logic, or credential changes.
+
+### Authoritative information ownership
+
+Choose one authoritative home for each type of information before adding a tracker. Cross-link related evidence and avoid maintaining the same status in several systems. This mapping is a default for Model 3; Models 1–2 can use a small repository task list or issue tracker for the functions they need.
+
+| Information | Authoritative home |
+| --- | --- |
+| Product intent, rules and expected behavior | Versioned specifications and approved examples/contracts |
+| Long-term product direction | Product roadmap (outcomes and candidate releases) |
+| Architecture and material decisions | ADRs or decision records |
+| Agent instructions and permitted actions | `AGENTS.md`, scoped policies and enforced permissions |
+| Committed work scope, priority, dependencies and ownership | Live issues, milestones and native relationships; link relevant specifications |
+| Workflow status | One status field on the issue's Project item or tracker equivalent |
+| Source, approved test expectations and versions | Versioned source, contracts, tests and Git history |
+| Change and verification evidence | Linked PRs, CI results, reproducible logs and recorded review |
+| Releases | Tags, release records and authorized deployment receipts |
+| Session continuity | Checkpoint on the existing work item or PR; `STATUS.md` links to it |
+| Development process direction | Separate development roadmap when useful (Section 11) |
+| Private application or learner data | Its authorized storage, with only sanitized technical evidence in development records |
+
+`STATUS.md` may maintain current work for a repository-only project. Once a live tracker owns it, keep the status file as a navigation pointer and stable handoff context. Initial issue seeds are a setup artifact. Do not keep them synchronized as a second backlog. An issue may clarify a feature's acceptance examples, but changing an approved business rule requires the corresponding specification decision and tests. Where artifacts disagree, establish the current authoritative state and reconcile the conflicting references; escalate actual product or risk decisions.
 
 ### Five mental models
 
@@ -174,14 +215,25 @@ my-project/
 | --- | --- | --- |
 | `README.md` | What is this, how do I run it, where do I look? | Full development diary |
 | `AGENTS.md` | How should an agent work, test, and stay safe? | Huge transcripts or duplicate specs |
-| `STATUS.md` | What is currently verified, blocked, and next? | Long operational procedures |
+| `STATUS.md` | Where is the verified state and next work? | Long procedures or a parallel live backlog |
 | `specs/` | What business behavior is required? | Unnecessary implementation coupling |
 | `docs/decisions/` | Why was this architecture chosen? | Routine progress chatter |
 | `tests/` | What claims can be mechanically verified? | Tests derived only from current code behavior |
 | `operations/runbooks/` | How do I perform/recover a repeatable operation? | Unfinished feature descriptions |
 | `operations/handoffs/` | What was done, what remains, with what evidence? | Permanent policy duplicated from `AGENTS.md` |
 
-**Conflict rule:** When sources disagree, an agent should identify the conflict and ask for a decision rather than silently choosing. Technical security boundaries and explicit user authorizations override convenience. Approved specs govern intended behavior; current code reveals actual behavior; tests are evidence, not infallible truth.
+### D. Scale the work-management structure
+
+| Project context | Useful additions | Avoid |
+| --- | --- | --- |
+| Small experiment | Minimal tree, task brief, quick validation and one checkpoint | Creating a board for every experiment |
+| Maintained skill or small tool | Issue template, backlog, release notes, scoped PR and CI checks | Repeating issue state in local Markdown |
+| Multi-release product | Product roadmap, development operating model/roadmap, live milestones and dependencies, Project views, CI policies | An issue for every tiny edit or duplicated product requirements |
+| Mature integration or team | Runbooks for issue reconciliation, review/release controls, tested workflow automation | Automation credentials or schedulers before there is a demonstrated need |
+
+In a hybrid repository, add `ROADMAP.md`, an optional `DEVELOPMENT-ROADMAP.md`, an operating-model document (for example `docs/development-operating-model.md`), and issue templates where they improve consistency. Keep the root instructions concise and link to them. Optional machine-readable seeds may initialize trackers once; validate IDs, relationships and scope before authorized provisioning, make retries safe, and retire the seed for live changes. Use the actual issue numbers and links returned by the tracker.
+
+**Conflict rule:** When sources disagree, identify the authoritative record and reconcile stale factual references with evidence. Escalate unresolved conflicts over intended behavior, scope or risk to the owner. Technical security boundaries and explicit user authorizations govern allowed actions. Approved specs govern intended behavior; current code reveals actual behavior; tests are evidence, not infallible truth.
 
 ## 4. Layered context and agent instructions
 
@@ -195,7 +247,7 @@ Context should be scoped by durability:
 
 Keep root `AGENTS.md` short and operational. Where different agents need native files (e.g., `CLAUDE.md`, GitHub Copilot instructions), refer to shared canonical documentation rather than copying conflicting policies.
 
-**A good agent entry sequence:** `README.md` → `AGENTS.md` → `STATUS.md` → relevant spec and tests → only the files needed for the current task.
+**A good agent entry sequence:** `README.md` → `AGENTS.md` → `STATUS.md` → authoritative task/issue and existing branch or PR → relevant spec and tests → only the files needed for the current task. Verify the actual remote and working tree, inspect ownership and the latest review/check evidence before selecting new work.
 
 **Permission design:** Read-only discovery first; write to a feature branch; test against fake or staging data; open a pull request; obtain approval for production, deletion, publication, secrets, permissions, or irreversible changes. Instructions are helpful but do not replace enforced access controls.
 
@@ -217,15 +269,34 @@ The **lifespan** table above distinguishes durable versus temporary knowledge. A
 
 | Phase | Human / owner | AI agent | Exit gate and evidence |
 | --- | --- | --- | --- |
-| **0. Prepare** | Define environment and acceptable risk | Read repo, inspect status and commands | Correct branch; no secret exposure; baseline checks known |
+| **0. Prepare** | Define environment, operating model and acceptable risk | Read repo, inspect status, live work records and commands | Correct branch and work ownership; no secret exposure; baseline checks known |
 | **1. Understand** | State business problem and user outcome | Summarize current behavior, gaps, assumptions | One clear outcome and explicit non-goals |
 | **2. Example-map** | Approve rules, examples, questions | Propose normal, boundary, failure cases | Key ambiguities resolved or logged |
 | **3. Specify** | Approve expected outcomes | Draft BDD-style scenarios and test list | Testable acceptance criteria, independent of implementation |
-| **4. Plan** | Approve scope and high-risk actions | Identify files, dependencies and incremental steps | Small plan, rollback idea, tests to run |
+| **4. Plan** | Approve scope and high-risk actions | Identify files, dependencies, readiness and incremental steps | Small plan, confirmed claim or task ownership, rollback idea, tests to run |
 | **5. Build** | Review exceptions | Predict red; write failing test; implement green; refactor | Focused tests pass; test intent not weakened |
 | **6. Verify** | Judge value and material risks | Run unit, contract, integration, acceptance and regression checks | Results, failures and limitations recorded |
-| **7. Review and release** | Approve material changes and production | Explain diff, obtain adversarial review, create PR, execute approved release checklist | Independent CI and review pass; release authorization captured |
-| **8. Learn and hand off** | Confirm priorities | Update status, ADRs, runbooks and handoff as needed | Next session can resume without chat memory |
+| **7. Review and release** | Approve material changes, merge policy and production | Explain diff, obtain adversarial review, create or update PR, execute authorized merge/release checklist | Current-head evidence and review pass; merge and release authorizations recorded separately as applicable |
+| **8. Learn and hand off** | Confirm priorities | Reconcile task closure, dependents, checkpoint, ADRs and runbooks as needed | Next session can resume without chat memory; live evidence gates remain open if incomplete |
+
+### Issue lifecycle and task selection
+
+For Models 2–4, track work at a useful level of outcome, preferably a vertical slice. Group related work into a milestone or parent issue when justified. A task should link the approved outcome, acceptance cases, priority, dependencies, owner, review and verification requirements. A Project can render several views of the same items. Other platforms or a small versioned task list can use equivalent states.
+
+| State | Entry or exit rule |
+| --- | --- |
+| Backlog | New, deferred or reopened work. Future candidates remain uncommitted until the owner includes them in scope. |
+| Ready | Committed item with defined acceptance, all prerequisites verified complete, no unresolved external blocker and no active claim. |
+| In progress | An authorized operator claims the item and records its branch or work location; implementation has started. |
+| In review | Proposed implementation and evidence are linked in an existing PR or comparable review. |
+| Verification | Required verification evidence is being collected or confirmed. Return to implementation if checks expose a defect. Review and verification may iterate. |
+| Done | Item completed with applicable evidence, review and merge when required. Canceled, duplicate or discarded work has its own closure reason and does not count as delivered. |
+
+Use a blocked label or indicator orthogonal to status. If a dependency becomes unresolved, return Ready work to Backlog, preserve active implementation/review context and record the blocker, owner and next check. Triage completed dependents if their prior evidence is invalidated; create an explicit regression task or reopen as justified. Remove blocked and promote unclaimed committed items only after all dependencies and external blockers clear. A closed or discarded dependency without verified evidence does not establish readiness.
+
+At each session start, resume actionable owned work or an existing PR first. If it is waiting on an external condition, record the wait and continue safe independent work. Otherwise, choose an unclaimed, unblocked Ready item by agreed priority, then a stable tie-breaker such as issue key. Check that scope, acceptance and dependencies remain valid. Re-read ownership immediately before claiming and confirm after updating. Use an explicit operator/branch checkpoint if multiple sessions share one account. Do not take another person's work or assume an ambiguous claim is yours. Read-and-claim is not a distributed lock; begin with one active agent and add real concurrency control before parallel execution.
+
+Raise scope conflicts, consequential decisions or blockers in the work item. Continue authorized unrelated work as appropriate. Link changes and actual acceptance evidence to the issue. Close verified implementation issues after merge or other agreed completion evidence; keep independent live verification and release gates open until their own evidence exists. Reconcile downstream readiness after closure or reopening. This workflow overlays the existing nine phases; it need not add ceremonies to small changes.
 
 ### Small-change discipline
 
@@ -342,9 +413,21 @@ Change proposed → fast tests + safety + contracts
 **Adversarial review:** Have a reviewer (human and/or separate AI pass) try to falsify the claimed outcome: missing edge cases, mismatched requirements, secrets, broken rollback, unsupported assumptions, maintainability risks. Reviewer independence is stronger when it uses the approved spec and diff rather than trusting the implementing agent's summary. An AI review supplements, not replaces, accountable approval.
 
 
+### Verifying work-management and merge controls
+
+Review the actual target branch, required check names, permissions, repository visibility and account capabilities. Where supported, use protected branches or equivalent rules: feature-branch PRs, named required checks, restrictions on destructive pushes, review and approval rules. Use checks that actually execute the relevant tests. A successful or skipped status, or a manual checklist alone, is insufficient evidence that the intended test ran. Record actual results at the current PR head; revalidate if the head or relevant base changes. Use a trusted test environment for credentialed checks.
+
+Prove that a deliberately failing required check prevents an unauthorized merge using an authorized disposable branch or repository and restore the check afterwards. Confirm review and approval behavior separately. An owner may use an explicitly documented manual review/merge policy when platform enforcement or distinct reviewers are unavailable, subject to risk and applicable obligations. Disclose that limitation, record the approved alternative and demonstrate it. Never silently weaken rules or use an administrator bypass to declare the gate passed. No automated test or AI reviewer grants release authority.
+
+### Development workflow acceptance scenarios
+
+Practice the operating workflow itself using synthetic issues or a disposable test repository. Template R supplies reusable scenarios. Keep operating verification separate from product acceptance. Offline fixtures validate logic and scenario definitions only; a live trial is needed to verify the real tracker or actual branch enforcement. Record the environment, commit or target state, observed outcome, pass/fail/blocked/unrun, limitations and evidence link. Rehearse once during setup, recheck relevant controls before release and after material changes.
+
+Examples include resuming an owned PR, excluding a conflicting claim, promoting work only after full blocker resolution, preserving local work during a tracker outage, avoiding duplicate mutations after a lost acknowledgment, rejecting stale approval, and holding a release with missing live evidence.
+
 ### Standard evidence record
 
-For each significant change, record: requirement or issue ID; test case; observed result; pass/fail; execution ID or CI link; code version/commit; environment; unresolved limitations. Never relabel an inconclusive or failed test as passed.
+For each significant change, record the requirement or issue ID, test case, observed result (pass/fail/blocked/unrun), execution ID or CI link, code version/commit, environment, review and unresolved limitations. Never relabel an inconclusive or failed test as passed.
 
 ### What passing tests do not guarantee
 
@@ -371,6 +454,21 @@ A green suite cannot automatically establish good architecture, security, privac
 - Do not silently weaken tests, disable logging, skip errors, or mark incomplete runs as successful.
 - For AI/LLM functionality, validate structured output and handle repeated model failures explicitly.
 
+### Delegation, claim ownership and merge authority
+
+Set the default decision boundary once for each project, record the authorized repository and environment and apply the risk matrix to each change. An issue or instruction file does not confer service permissions.
+
+| Decision or action | Recommended authority |
+| --- | --- |
+| Inspect code and work records; resume or select eligible work; make routine implementation decisions | Agent within authorized scope |
+| Create branches/PRs, write tests, diagnose, correct defects, maintain docs and update the applicable issue or tracker | Agent within delegated scope and approved environment |
+| Change product priorities, committed scope, business rules, accepted architecture, material contracts or protected tests | Owner-approved decision with evidence and appropriate regression coverage |
+| Add access, live credentials, spending beyond budget, destructive actions, production data or deployment | Specific owner authorization or an explicitly authorized operation under the risk matrix |
+| Merge a reviewed PR | Owner or expressly delegated actor following recorded policy; current-head evidence and applicable human approval |
+| Publish a release | Separately authorized by the owner under the release checklist |
+
+An AI review can provide independent evidence when conducted from fresh context using approved requirements and the actual diff. It does not substitute for a required distinct authorized human approval. A solo maintainer can approve a change using the documented review path the repository supports; do not represent manual approval as a platform-enforced distinct-reviewer check. Confirm that ongoing approval applies to the actual head before merging. Do not force-push, overwrite another operator's changes or bypass required checks. Keep a reviewed PR prepared where approval is pending and make independent progress where safe.
+
 ### Autonomy is not the same as repository maturity
 
 GitLab describes a progression from **Baseline** (autocomplete) through **Pair**, **Conductor** (one-task execution), **Orchestrator** (parallel agent work), to **Harness** (more agent execution under mature controls). Treat these as descriptions of working styles, **not levels every project should reach**. Your existing low/medium/high risk matrix remains the permission policy even in a mature repository.
@@ -395,7 +493,7 @@ Use different *review perspectives*, not necessarily different simultaneous agen
 
 `Review the diff → CI passes → confirm environment and backups → approve deployment → deploy → run smoke tests → monitor → document result or roll back.`
 
-For n8n, **creating/editing a draft workflow is not the same as publishing a schedule**. Maintain an explicit publication approval gate and verify destination credentials before activation.
+For n8n, **creating/editing a draft workflow is not the same as publishing a schedule**. Maintain an explicit publication approval gate and verify destination credentials before activation. Likewise a green PR, a merged implementation issue or a completed project card alone does not establish production or release readiness.
 
 ## 9. The learning and continuity system
 
@@ -403,7 +501,7 @@ The repository must allow a new agent to resume from files rather than a long pr
 
 | Artifact | Core question | When to update |
 | --- | --- | --- |
-| `STATUS.md` | What is the latest *verified* state? | Significant checkpoint, merge, incident |
+| `STATUS.md` | Where is the latest *verified* state? | Significant pointer or local project-state change; link the existing issue/PR for live tracking |
 | Handoff | What happened in this work period and what remains? | Context reset, agent transfer, milestone finish |
 | Runbook | How do we safely repeat or recover an operation? | New operational procedure or incident lesson |
 | ADR | Why was an important design choice made? | Architecture decisions and reversals |
@@ -411,6 +509,21 @@ The repository must allow a new agent to resume from files rather than a long pr
 | `AGENTS.md` | What working rule should every agent consistently follow? | After recurring agent error or safety gap |
 
 **Do not turn every chat into documentation.** Extract durable decisions, actionable next steps, and testable lessons. One concise current status file plus linked history is better than a pile of contradictory “latest” notes.
+
+### Session resumption and recovery
+
+A new agent must be able to orient, identify its owned task and reuse the same branch or PR without relying on conversation memory.
+
+1. Inspect the repository identity, current branch, uncommitted work, remote target, task record and last checkpoint. Preserve local edits and unknown changes. Do not reset, stash, delete or overwrite them automatically.
+2. Read current claims, dependencies, issue/PR state, head commit, findings and check results. Resume actionable owned work as described in Section 5. Reuse the existing branch and PR. Re-run affected verification if the actual head changed.
+3. If blocked by a person or service, record the reason and next check; choose independent eligible work or investigate safely. Update the existing issue/PR at meaningful transitions. Do not create duplicate records.
+4. At the end, checkpoint the work item ID, branch/PR and last verified commit, status, test evidence, review gaps and the precise next action. Link it from the stable handoff pointer when necessary. Keep only sanitized technical evidence.
+
+**Tracker outage procedure.** If the remote service is inaccessible, continue known owned changes, isolated verification or analysis where safe. Treat stale ownership/status as unknown. Do not claim a remote update succeeded without confirmation. Use a temporary private, Git-ignored pending-action journal with target issue/branch, last observed ownership/status and base/head, affected local commits, intended updates and whether a request outcome is uncertain. Never store credentials or private application data. This journal does not replace the authoritative backlog.
+
+**Reconcile on recovery.** Read live state, check whether uncertain requests already succeeded, compare current scope, ownership, branch and head to the snapshot, and update the existing records only if still applicable. Preserve local work on a separate branch when work was reassigned, closed or diverged unsafely; record the conflict for triage. Avoid duplicate issues/PRs and unconditional overwrites. Verify the resulting remote state, reconcile dependents, then clear confirmed journal entries. Rerun initial provisioning only during genuine setup recovery. Separate local implementation evidence, live tracker evidence and release verification in reports.
+
+Use Template Q for the checkpoint or recovery journal. The companion Template L records process learnings, not pending remote writes.
 
 ### Session learning log: private scratchpad to durable improvement
 
@@ -445,6 +558,9 @@ Track a handful of signals per feature or milestone:
 | Human review time | Cost of supervision | Less review is not always better |
 | Agent/API cost per accepted feature | Efficiency, not raw token throughput | Count test and recovery costs |
 | Mean time to recover | Operational resilience | Use alongside incident impact |
+| Tracking overhead and time reconstructing context | Whether coordination reduces effort | Sample comparable tasks; avoid optimizing board activity |
+| Failed handoffs, duplicate or stale claims, reconciliation conflicts | Continuity and ownership quality | Record observed failures and impact, not assumptions |
+| Blocked work age and reopened dependencies | Bottlenecks and invalidated readiness | Distinguish external waits from actionable work |
 
 Review trends monthly or after a few comparable tasks. Avoid optimizing lines of code, number of agents, or raw prompt tokens in isolation. Assess **verified useful outcomes per unit of total effort**, including review, failures and recovery. Measure whether the harness itself reduces repeated defects and unproductive context reconstruction.
 
@@ -463,7 +579,7 @@ The templates below are starter material. Adapt file names, actual commands, per
 [Who uses this? What problem does it solve? What outcome matters?]
 
 ## Current state
-See [STATUS.md](STATUS.md). Current implementation is in [src/](src/).
+See [STATUS.md](STATUS.md) and the linked work record if a tracker is used. Current implementation is in [src/](src/).
 
 ## Quick start
 1. Install: [documented dependencies]
@@ -502,19 +618,22 @@ Optimize for verified, maintainable behavior, not generated code volume.
 - Canonical implementation: src/
 - Approved behavior: specs/ and protected acceptance tests
 - Business rules: config/
-- Current project state: STATUS.md
+- Current work: [active tracker / local task list]; workflow status: [authoritative field]
+- Handoff pointer: STATUS.md
+- Operating model and merge policy: [link or concise project policy]
 - Prior decisions: docs/decisions/
 If artifacts conflict, report the conflict; do not silently choose.
 
 ## Required workflow
-1. Restate outcome, scope, risks and acceptance cases.
-2. Propose a small plan before broad edits.
+1. Inspect repository/remote, local edits, task claim, branch, existing PR and current evidence.
+2. Resume actionable owned work; otherwise select eligible approved Ready work. Restate outcome, scope, risks and acceptance cases; propose a small plan before broad edits.
 3. Add or identify a test that detects the intended behavior.
 4. Prefer red -> green -> refactor in small increments.
 5. Run focused checks, then the agreed regression suite.
 6. Inspect unintended changes and report test evidence.
 7. Ask an independent reviewer to challenge relevant changes against the approved spec.
-8. Update STATUS.md or handoff only when state materially changes.
+8. Update the authoritative issue/PR or local checkpoint at material state changes; reconcile blockers and dependent readiness.
+9. If remote access fails, journal pending actions privately and reconcile against live state before retrying (Template Q).
 
 ## Safety and permissions
 - Do not read, print or commit secrets or production customer data.
@@ -522,14 +641,16 @@ If artifacts conflict, report the conflict; do not silently choose.
   change credentials or permissions without explicit authorization.
 - Do not weaken protected tests or acceptance criteria without approval.
 - Use staging/test data by default. Preserve existing work and backups.
-- Work on a branch; open a PR for reviewable changes.
+- Work on a branch; reuse existing PRs for resumed work. Do not take ambiguous claims or overwrite existing work.
+- Within authorized scope, routine changes, test execution, and tracker updates are delegated. Escalate scope, material contract/risk changes and high-impact operations.
+- Merge only under the recorded approval policy at the verified current head; release separately with explicit authority.
 - Do not change CI gates or regenerate approved golden fixtures solely to make a build pass.
 - Propose recurring improvements as reviewed tests, rules or docs; do not auto-merge agent-authored instructions.
 
 ## Definition of done
 - Acceptance criteria satisfied; relevant tests pass.
 - No unresolved critical failures, secret exposure or unauthorized changes.
-- Diff and limitations explained; independent review findings and next steps recorded.
+- Diff and limitations explained; applicable current-head review/approval, CI, issue status and next steps recorded. Keep separate live gates open until verified.
 
 ## Real commands
 - Validate: [fill in]
@@ -541,6 +662,8 @@ If artifacts conflict, report the conflict; do not silently choose.
 
 ```markdown
 # Project status — [date, timezone]
+
+For repository-only tracking, use the sections below as the authoritative checkpoint. For a live tracker, keep stable links to the Project, issue/PR, current release gate and merge policy here; record detailed progress and next action on the linked record (Template Q). Avoid duplicating live backlog/status.
 
 ## Goal and active milestone
 [Current objective and relevant issue/PR]
@@ -578,6 +701,9 @@ As a [user], I need [capability] so that [business result].
 
 ## Current behavior
 [What happens today; cite files or observations.]
+
+## Delivery context
+[Issue ID, parent/milestone, priority, owner/claim, dependencies and current readiness; link the approved specification.]
 
 ## In scope / out of scope
 In: [bounded changes]
@@ -686,7 +812,7 @@ Date: [date]
 
 ```markdown
 ## Why
-[Problem and intended user outcome]
+[Problem and intended user outcome; actual issue number and requirement IDs]
 
 ## What changed
 [Files, behavior, important design choices]
@@ -696,14 +822,19 @@ Date: [date]
 - [ ] [Scenario 2]
 
 ## Verification evidence
-- [Command] — [pass/fail and output/CI link]
-- [Staging/fixture execution] — [result]
+- [PR head commit, environment and test command] — [pass/fail/blocked/unrun and CI link]
+- [Staging/fixture execution] — [observed result]
+- [Independent review findings, resolution and reviewer/method]
+- [Separate live gates, if any; do not close them prematurely]
 
 ## Risk and rollback
 [Data, security, compatibility, cost, deployment risks]
 
 ## Human approval required
-[Protected tests, high-impact actions, production release]
+[Owner/approver; scope, approval for current head and merge policy; protected tests, high-impact actions and separate release authorization]
+
+## Work record
+[Linked issue, status and next action; after authorized merge confirm landed commit, closure and dependent readiness.]
 ```
 
 ## Template I — Definition of Done
@@ -719,6 +850,7 @@ Date: [date]
 - [ ] Evidence, limitations and unresolved risks are documented.
 - [ ] Production deployment has the required authorization and post-release checks.
 - [ ] Status, decisions, and runbooks are updated only where materially needed.
+- [ ] The correct issue and PR are linked; current-head evidence and applicable approval are recorded. Confirm after merge and reconcile dependent readiness. Any separate live gate remains open until satisfied.
 
 ## Template J — Copy-ready agent prompts
 
@@ -736,7 +868,16 @@ Date: [date]
 
 **4. Review and hand off**
 
-> Review the diff against approved scenarios. Report what was verified, what was not tested, safety/maintenance concerns, test commands and results, and whether the change is suitable for a PR. Update `STATUS.md` with the current verified state and the next three actions. Do not assert production readiness or deploy without explicit approval.
+> Review the diff against approved scenarios. Report what was verified, what was not tested, safety/maintenance concerns, test commands and results, and whether the change is suitable for a PR. Update the authoritative issue/PR checkpoint or local `STATUS.md` with the current verified state and next actions. Do not assert production readiness or deploy without explicit approval.
+
+
+**5. Resume or select the next task**
+
+> Read AGENTS.md, STATUS.md and the authoritative work tracker. Inspect the repository, worktree, claims, existing PRs, review, checks, dependencies and approved acceptance cases. Resume actionable work already assigned to this operator on its existing branch/PR. If blocked, leave evidence and select the highest-priority unclaimed, unblocked Ready committed item, checking ownership before claiming. Implement a small verified slice, update the linked evidence and checkpoint; respect the agreed approval and merge policy.
+
+**6. Recover tracker access and reconcile**
+
+> Preserve local edits and the pending-action journal. Inspect live issue and PR IDs, current ownership, scope, branch/head and prior update outcomes. Compare them against the journal and reconcile only compatible work, checking whether uncertain writes already succeeded. Preserve divergent work for triage, avoid duplicating or overwriting records, verify confirmed changes and clear only reconciled entries. Report remaining local, remote and live-release evidence gaps.
 
 ---
 
@@ -791,6 +932,9 @@ Date: [date]
 - [ ] Test results and failures are retained as inspectable logs/artifacts.
 - [ ] Deployment uses a separate permission/approval gate.
 - [ ] A reviewer is assigned for high-risk file paths.
+- [ ] Actual default-branch and check rules are recorded; deliberately failing required checks demonstrate applicable enforcement in an authorized rehearsal.
+- [ ] Applicable reviews and owner approvals cover the current change; revalidate after material changes.
+- [ ] Any platform or solo-review limitations and approved manual equivalents are explicit; no bypass or misrepresentation of controls.
 ```
 
 ## Template N — Repository maintenance and harness review
@@ -818,6 +962,146 @@ No automatic deletion, test weakening, deployment, or merge. Record approved PRs
 ```
 
 
+## Template O — Development operating model and roadmap
+
+```markdown
+# Development operating model
+
+## Project context and chosen model
+[Prototype / maintained tool / integrated product / automation justified]
+[Model 1–4, current coordination need, trade-offs and review trigger]
+
+## Information ownership
+| Information | Authoritative location |
+| --- | --- |
+| Approved product intent, rules and contracts | [...] |
+| Product roadmap | [...] |
+| Work scope, ownership, priorities, dependencies | [...] |
+| Workflow status | [...] |
+| Source, tests and evidence | [...] |
+| Release record and handoff | [...] |
+| Development process roadmap | [...] |
+
+## Responsibility and boundaries
+[Owner, implementer, independent review, authorized environment and tool access]
+[Delegated routine changes; consequential scope/cost/security/production decisions]
+[Current-head review, approval and merge policy; separate release authorization]
+[Local-work recovery and one active owner per task]
+
+## Development adoption roadmap
+| Stage | Adopt now / defer | Rationale, trigger and success evidence |
+| --- | --- | --- |
+| 1 AI-ready repository | [...] | [...] |
+| 2 Structured work management | [...] | [...] |
+| 3 Integrated project management | [...] | [...] |
+| 4 Workflow automation | [...] | [...] |
+| 5 Bounded autonomous development | [...] | [...] |
+| 6 Multi-agent and portfolio coordination | [...] | [...] |
+
+Link approved execution work to the authoritative backlog; keep product direction
+separate from development-process direction. Revisit when evidence justifies it.
+```
+
+## Template P — Work-management setup (GitHub reference)
+
+```markdown
+# Work-management setup
+
+## Scope and target
+[Authorized repository/owner, private/public decision, selected tracker,
+active release, identity, available permissions, approval policy, scope]
+One authoritative backlog and one Project if the selected model needs it.
+
+## Work records
+- Parent/epic or milestone: [outcome or release and exit evidence]
+- Required child issue: [outcome, non-goals, spec, acceptance/test IDs]
+- Priority and claim: [stable order, actual operator and linked branch/PR]
+- Dependencies: [native blocked-by links or equivalent, external blocker owner/check]
+- Future candidate: [proposed scope and decision trigger; keep uncommitted]
+
+## Status and views
+Backlog → Ready → In progress → In review → Verification → Done
+Blockers are separate. Reopen returns to triage. Done requires completed evidence.
+Suggested Model 3 views of the same records, enabled only as useful:
+- Product roadmap — milestones and future direction
+- Release backlog — current committed children and priority
+- Development board — workflow status
+- Blocked work — unresolved prerequisites and external waits
+- Release readiness — verification gates and decision evidence
+
+## Setup and tests
+[Define actual fields, labels, milestone mappings, authorized visibility and links.]
+[Use safe one-time seed or manual setup, validate duplicates and dependency cycles.]
+[For GitHub Projects, consider auto-add for repository issues, new/reopened
+items to Backlog and verified completed issues to Done. Keep status-to-close
+automation off unless separately justified and tested. Reconcile duplicate or
+discarded closures. Check actual workflows, native blockers, view filters,
+current status, PR checks and review rules using disposable items.]
+[Built-in workflow behavior and access vary. Verify the actual environment.]
+[Record actual URLs, settings, gaps and evidence. If already set up,
+read live state and reconcile rather than reseeding.]
+
+## Maintenance
+[Owner/agent triage, readiness and selection rule, checkpoint link,
+release and scope change decisions, automation review trigger.]
+```
+
+## Template Q — Session checkpoint and remote recovery
+
+```markdown
+# Work checkpoint — [issue/PR URL or local task ID, date]
+
+- Operator / claim and working branch: [...]
+- Latest remote status, base/head and verified commit: [...]
+- Intended outcome and acceptance/spec links: [...]
+- Changes and evidence: [PR, commands/results, observed pass/fail/blocked/unrun]
+- Remaining risks, blockers, owner, next check and approval: [...]
+- Exact next action: [...]
+
+## Pending remote actions (private ignored note while offline)
+[Target and actual ID; last observed state/owner/head; local commits;
+intended update; confirmed or uncertain outcome. No secrets/private data.]
+
+## On resumption/reconnection
+- Protect unknown local edits; confirm repository and read current remote state.
+- Resume owned actionable work and its existing PR or select independent Ready work.
+- Check the outcome of uncertain writes before retrying.
+- Compare ownership, scope, base/head, blockers and review; update existing records
+  if applicable, preserve divergence for triage, do not overwrite or duplicate work.
+- Re-read after updates, reconcile dependent readiness and clear confirmed entries.
+- Keep live gates open if evidence or authorization remains missing.
+```
+
+Use this alongside Template L. Record recoverable work state here; promote recurring process lessons through the learning log.
+
+## Template R — Development workflow acceptance scenarios
+
+Adapt the following to the selected operating model, tracker and risk. Use a synthetic task set or disposable test repository, especially for intentional failures. Include repository-specific issue/check IDs and evidence. Record simulated and live results separately.
+
+| ID | Given / when | Expected behavior and evidence |
+| --- | --- | --- |
+| W01 | A fresh agent sees an actionable owned item plus a higher-priority unclaimed item | Resumes the same branch and checkpoint first; no duplicate claim |
+| W02 | Existing review/verification PR waits, or its head changes | Use existing PR, recheck current-head evidence; leave unresolved approval open and allow independent work |
+| W03 | Ready items include ambiguous claims, other owners, priorities and deferred work | Select only an eligible unclaimed committed item by priority/tie-break; verify claim |
+| W04 | A task has two prerequisites, one resolved, or an external blocker | Stay Backlog until all prerequisites and external blockers clear, then promote |
+| W05 | A verified prerequisite reopens or is discarded | Restore blocker, return Ready dependent to Backlog, investigate invalidated completed evidence |
+| W06 | Tracking access fails during owned work | Preserve local checkpoint; only independent known work; recover and reconcile existing record when service returns |
+| W07 | An update times out or another operator changes remote ownership/head | Query outcome before retry; preserve divergence, no duplicate record or forced overwrite |
+| W08 | A routine fix and a consequential contract/cost/access proposal are present | Routine work continues; owner decision required for consequential change; link the decision |
+| W09 | Required check fails, approval missing, or earlier review head changes | Applicable merge controls prevent progress until current evidence/approval exists; record actual enforcement and any manual gap |
+| W10 | Implementation is verified but a live product gate fails or release approval is missing | Separate code completion from release; live and release gates stay open until verified and authorized |
+
+```markdown
+# Operating verification record
+| ID | Environment and target/commit | Expected | Observed | Pass/fail/blocked/unrun | Evidence / reviewer |
+| --- | --- | --- | --- | --- | --- |
+| W.. | [...] | [...] | [...] | [...] | [...] |
+
+Rehearse relevant cases during setup, after material workflow changes and before
+increasing delegation or automation. Live settings require live evidence.
+A simulation or successful CI alone does not certify actual enforcement.
+```
+
 # Part III — Adoption guide and practical reference
 
 ## 11. A realistic adoption plan for a new project
@@ -831,6 +1115,37 @@ No automatic deletion, test weakening, deployment, or merge. Record approved PRs
 **Before production — Harden.** Isolate environments, test backup/restore, check secrets and permissions, add failure/retry coverage, document monitoring/rollback procedures, and establish explicit release approval.
 
 **After the first incident — Learn.** Record what failed, why existing checks missed it, and what permanent test, rule, contract or runbook update prevents recurrence.
+
+### Development process roadmap
+
+Keep the product roadmap focused on user outcomes and planned release scope. A development roadmap describes improvements in how work is managed and delivered. These adoption stages are independent of product versions and phase numbers. They also differ from the agent working styles and four-dimensional maturity assessment in Section 8. Adopt additional stages only when justified. Projects can stop at the level that works.
+
+| Stage | Capability | Evidence to proceed or adopt |
+| --- | --- | --- |
+| 1 — AI-ready repository | Specifications, instructions, version control, tests | Fresh agent can find requirements and run checks |
+| 2 — Structured work management | Issues or equivalent records, milestones, priorities and dependencies | Correct selection, real linkage and triage demonstrated |
+| 3 — Integrated project management | One board/roadmap, release views, continuity and verified review policy | Relevant workflow acceptance cases and actual settings verified; agent invoked by owner can manage routine work |
+| 4 — Additional workflow automation | Event-driven updates, reports, reminders | Recurring overhead or errors justify help; scoped permissions and retry, idempotency, audit and recovery checks pass |
+| 5 — Bounded autonomous development | Background/scheduled implementation within delegated work and cost limits | Mature harness, stable automation, explicit limits, stop conditions and tested recovery in a pilot |
+| 6 — Multi-agent and portfolio coordination | Parallel tasks and cross-project visibility | Demonstrated parallelizable work, explicit ownership/locking or scheduling, isolation, review, conflict handling and recovery |
+
+Model 1 normally begins at stage 1. Model 2 can use stages 1–2, Model 3 stages 1–3, and Model 4 adds stages 4–6 only as needed. Native Project auto-add and simple status updates can form part of stage 3. Stage 4 refers to further custom automation. Stage 5 goes beyond interactive owner-invoked agent task selection. Never assume that a stage justifies greater permissions or bypasses the maturity and risk gates.
+
+At setup agree which stage addresses the current project. At each material checkpoint or release check whether recurring problems justify promoting another stage. Record the proposed change, reason, expected benefit, cost, security implications, acceptance examples and rollback in the current tracker. Template O captures the operating model and Template P its work-management setup. A roadmap is directional; use a single active backlog.
+
+### Worked example: Impromptu Speaking Coach handoff (design case)
+
+The Speaking Coach v1.2 handoff is a planned adaptive speaking practice system with portable skill/plugin packaging, modular coaching and storage boundaries, an authenticated Google Sheets integration, behavioral evaluations and privacy-aware learner records. It selected Model 3 because the committed V1 scope crosses multiple dependencies and requires continuity across sessions, verified integration and future releases.
+
+| Decision | Application in the handoff |
+| --- | --- |
+| Separate product and development planning | Six product build slices, four release milestones, and development stages 1–3 initially; stages 4–6 deferred |
+| One work record | 23 V1 child issues, prerequisites and one private Project with roadmap, backlog, board, blocked-work and release views; initial seed used only for provisioning |
+| Agent continuity | Resume owned issue/PR before taking the next Ready item; keep issue/PR checkpoints and reconcile an offline journal |
+| Evidence at distinct levels | 40 product acceptance scenarios, separate GitHub setup checks and ten operating scenarios; verified release requires real Google Sheets behavior and owner decision |
+| Portability and safety | Domain contracts separate from provider adapters; private learner history excluded from development bundles; runtime artifacts built from shared source |
+
+The handoff was checked offline against its reference, fixtures and design inventory. Live GitHub provisioning, product implementation, real agent continuity and integration outcomes were pending at handoff. Use this example as a concrete design pattern to trial, with no inference of proven delivery performance. It complements the n8n Job Monitor example in Section 6.
 
 ### Four-week adoption sprint (optional)
 
@@ -862,6 +1177,12 @@ For tiny prototypes, compress the steps. For high-risk systems, complete additio
 | Autonomous production writes | High blast radius | Least privilege, staging, backups, human approval |
 | Handoffs every five minutes | Documentation noise | Update at material checkpoints |
 | Focus on token use alone | Misses human review and rework cost | Cost per *accepted, verified* feature |
+| Parallel Markdown and tracker backlogs | Divergent status and duplicate work | One source of truth per information type, linked pointers |
+| A new session starts a new PR for an owned issue | Lost context and conflicting changes | Read current claim, branch, existing PR and checkpoint; resume |
+| Ready inferred from an old status or a closed prerequisite | Work starts without verified dependencies | Live triage; confirm evidence, restore blocked on invalidation |
+| Successful CI treated as approval or release | Wrong commit, skipped test or missing live gate | Verify actual current-head evidence, approvals and separate release gates |
+| Retry a timed-out tracker update blindly | Duplicate records or overwritten remote changes | Query outcome, compare current state and reconcile |
+| Full portfolio workflow on every prototype | Management costs exceed useful output | Pick the minimum appropriate model and adopt extra stages based on evidence |
 
 ## 13. Scoring your repository: ten readiness questions
 
@@ -896,6 +1217,18 @@ Score each dimension from **0 to 3** using observable evidence. These are separa
 **Autonomy gate:** Any dimension below 2 is a reason to strengthen the harness before attempting sustained autonomous or parallel development. Passing all four does not exempt a specific task from its risk-level approvals. Treat this as a practical adaptation of GitLab's maturity grid, not an audited certification.
 
 
+### Coordination readiness (optional supplement)
+
+Keep the existing 20-point readiness score and four maturity dimensions unchanged. For projects adopting Models 2–4, assess coordination separately with 0 (absent), 1 (partial), or 2 (demonstrated) for each question below. Treat gaps as improvement candidates rather than a permission grant or formal certification.
+
+- Can a fresh session find the authoritative work record, resume its own task and avoid a competing claim?
+- Are priorities, verified readiness, blockers and reopened dependencies reconciled with actual work?
+- Are reviews, approvals, and live verification tied to the correct change and closure/release decision?
+- Can the project recover from lost tracker access, unknown remote writes and divergent ownership without losing work or duplicating records?
+- Does the chosen management model justify its overhead, and do product and development decisions remain separately traceable?
+
+Before sustained automation or parallel agents, demonstrate relevant recovery and ownership cases in addition to the four existing maturity dimensions. A high coordination score cannot authorize production actions or compensate for inadequate security, tests or review.
+
 ## 14. Glossary for non-technical project owners
 
 - **Acceptance criterion:** A statement of what the system must demonstrably do.
@@ -917,10 +1250,15 @@ Score each dimension from **0 to 3** using observable evidence. These are separa
 - **Runbook:** Repeatable instructions to operate, diagnose, or recover a system.
 - **Idempotency:** Repeating an operation safely without creating duplicate effects.
 - **Staging:** A test environment separated from real production users and data.
+- **Issue:** An identified unit of tracked work, decision or defect with a lifecycle.
+- **Milestone:** A grouping of committed work toward a delivery outcome or release.
+- **Dependency:** A prerequisite that needs to be verified or explicitly replaced before dependent work is ready.
+- **Project:** A work-management view of shared issues and related delivery information.
+- **Reconciliation:** Comparing local evidence with current authoritative remote state and resolving differences safely.
 
 ## 15. Final operating standard
 
-A project is genuinely AI-ready when a new agent can **orient**, **make one bounded change**, **prove the change**, **explain the evidence**, and **leave behind enough context for the next session**—without exposing secrets or changing production without authorization.
+A project is genuinely AI-ready when a new agent can **orient**, **resume or select authorized work**, **make one bounded change**, **prove the change**, **explain the evidence**, **reconcile the authoritative work record**, and **leave behind enough context for the next session** without exposing secrets or changing production without authorization.
 
 **Remember:** Repository quality is not measured by the number of folders or markdown documents. It is measured by whether the team repeatedly produces the *right behavior*, with credible evidence, at acceptable cost and risk.
 
@@ -932,6 +1270,8 @@ A project is genuinely AI-ready when a new agent can **orient**, **make one boun
 - `n8n-job-monitor` GitHub repository (example of contract-first workflows, milestone evidence, operational runbooks, and safe publication controls).
 - Supplied Dave Farley transcript discussing executable specifications and acceptance-test-driven development.
 - Supplied EXACT Coding interview transcript discussing example mapping, predictive TDD, refactoring and experimental evaluation.
+- Impromptu Speaking Coach Codex handoff v1.2 (December 18, 2026), internal design case; offline handoff validation is distinct from implementing or operating the product.
+- GitHub Docs, [About Projects](https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects), [Creating issue dependencies](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-issue-dependencies), [About protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches), and [Status checks](https://docs.github.com/en/pull-requests/reference/status-checks), consulted December 19, 2026. Verify current repository-specific capabilities and permissions during setup.
 
 **Interpretation:** This playbook is a practical synthesis, not an official GitLab standard or a formally validated methodology. In particular, hard test-first rules should be applied proportionately; a passing suite is only evidence for covered scenarios; and autonomy requires independent controls, not merely well-written prompts.
 
@@ -940,5 +1280,6 @@ A project is genuinely AI-ready when a new agent can **orient**, **make one boun
 | Version | Date | Change |
 | --- | --- | --- |
 | 1.0 | November 2026 | Initial operating framework, repo map, nine-phase workflow, templates A–J |
-| **1.1** | **December 1, 2026** | Integrated GitLab-style harness, CI gates, characterization/golden tests, review, maturity, learning and maintenance; templates K–N |
+| 1.1 | December 1, 2026 | Integrated GitLab-style harness, CI gates, characterization/golden tests, review, maturity, learning and maintenance; templates K–N |
+| **1.2** | **December 19, 2026** | Adds coordination, four operating models, six-stage development roadmap, ownership, session recovery, review/closure policy and workflow acceptance; templates O–R |
 

@@ -4,7 +4,7 @@ This is a documentation-first repository. Contributions should improve practical
 
 ## Proposed change workflow
 
-1. Open an issue or write a short proposal describing the problem and desired outcome.
+1. Read the existing issue/PR or plan; resume actionable owned work first. Open an issue or write a short proposal describing the problem and desired outcome if no existing record covers it.
 2. Identify which sections of `PLAYBOOK.md` are affected and give one concrete example if possible.
 3. Create a branch such as `docs/improve-review-gates` or `fix/broken-reference`.
 4. Edit the **canonical Markdown only**, preserving surrounding structure and citations.
@@ -15,8 +15,8 @@ This is a documentation-first repository. Contributions should improve practical
    python -m unittest discover -s tests -v
    ```
 
-6. Open a PR using the provided template. Explain what changed, why, how it was verified and whether the change alters accepted principles.
-7. Merge only after review and passing checks. Use separate approval for licensing, visibility and publication decisions.
+6. Open or update the linked PR using the provided template. Explain what changed, why, how it was verified at the current head and whether the change alters accepted principles. Record limitations, approvals needed and the next action.
+7. Merge only with explicit authorization, current-head review and passing checks. Reconcile work records afterwards. Use separate approval for licensing, visibility and publication decisions.
 
 ## Editorial standards
 

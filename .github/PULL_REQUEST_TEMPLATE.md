@@ -1,6 +1,6 @@
 ## Why this change?
 
-Describe the problem, desired result and sections affected.
+Describe the problem, desired result, sections affected and linked issue or plan.
 
 ## Changes
 
@@ -14,10 +14,12 @@ Describe the problem, desired result and sections affected.
 - [ ] `python -m unittest discover -s tests -v` passed
 - [ ] I reviewed the Markdown diff and checked the meaning of changed examples/templates
 
+Record the current head, actual commands and CI links. Separate local, remote and live evidence; report blocked or unrun checks.
+
 ## Decision and release impact
 
-Does this change require an ADR, changelog update, version bump, license decision or separate approval?
+Does this change require an ADR, changelog update, version bump, license decision or separate approval? Link any owner decisions, actual review evidence and branch/merge approval requirements. Publication remains separately authorized.
 
-## Open questions / known limitations
+## Open questions / handoff
 
-List material uncertainties; do not claim more testing than actually happened.
+List material uncertainties, the next action and any outstanding approval or verification. Do not claim more testing than actually happened. Confirm issue and release status after authorized merge/publication.

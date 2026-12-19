@@ -2,13 +2,15 @@
 
 A practical operating framework for building reliable, scalable software with AI coding agents.
 
-**Current edition:** v1.1 (December 1, 2026). **Canonical source:** [PLAYBOOK.md](PLAYBOOK.md).
+**Canonical source edition:** v1.2 (December 19, 2026). **Canonical source:** [PLAYBOOK.md](PLAYBOOK.md).
+
+**Latest verified published edition:** [v1.1 (December 1, 2026)](https://github.com/waiharo/ai-assisted-development-playbook/releases/tag/v1.1). Source edits on a topic branch or a merge do not publish a new release.
 
 ## Start here
 
-1. Read [PLAYBOOK.md](PLAYBOOK.md), which contains the full framework, mental models, examples, checklists and Templates A–N.
+1. Read [PLAYBOOK.md](PLAYBOOK.md), which contains the full framework, mental models, examples, checklists and Templates A–R.
 2. Use Part II of the playbook for copy-ready templates. They intentionally live in the master document until standalone templates have been reviewed for a future edition.
-3. Review [CHANGELOG.md](CHANGELOG.md) for changes between editions and [docs/roadmap.md](docs/roadmap.md) for planned improvements.
+3. Review [CHANGELOG.md](CHANGELOG.md) for edition changes, [docs/roadmap.md](docs/roadmap.md) for candidate improvements and the [v1.2 implementation plan](docs/plans/v1.2-hybrid-development.md).
 4. For changes, follow [CONTRIBUTING.md](CONTRIBUTING.md) and the guardrails in [AGENTS.md](AGENTS.md).
 
 ## Repository map
@@ -22,7 +24,8 @@ A practical operating framework for building reliable, scalable software with AI
 | `STATUS.md` | Current publication state and immediate next actions |
 | `docs/decisions/` | Why key editorial and repository decisions were taken |
 | `docs/roadmap.md` | Future improvements, not promises |
-| `docs/release-notes/` | Human-reviewed release summaries |
+| `docs/release-notes/` | Release summaries (draft until approved) |
+| `docs/plans/` | Scoped change plans and acceptance criteria; active progress lives in the linked PR or issue |
 | `scripts/` | Offline validation and release helpers |
 | `tests/` | Structural checks against the approved content |
 | `.github/workflows/` | Continuous integration validation |
@@ -31,7 +34,7 @@ A practical operating framework for building reliable, scalable software with AI
 ## Version control and releases
 
 - `main` contains the approved current edition. Proposed changes should use a topic branch and pull request.
-- The history includes distinct import commits for v1.0 and v1.1. GitHub tags and a published v1.1 Release are planned separately; do not assume they exist until verified.
+- The history includes distinct import commits for v1.0 and v1.1. The v1.1 GitHub Release is published with Markdown, Word and PDF assets. Verify future tags and releases directly before updating pointers.
 - Only `PLAYBOOK.md` is edited. PDF and Word are release artifacts and should not be committed as competing sources.
 - A GitHub Release should link to its matching tag and attach reviewed Markdown, PDF and Word editions.
 - Run `python scripts/validate_playbook.py` and `python -m unittest discover -s tests -v` before opening a PR.
@@ -41,4 +44,4 @@ A practical operating framework for building reliable, scalable software with AI
 
 **No public reuse license has been selected.** Until a license is approved, no permission to reuse beyond applicable law should be assumed. See [docs/decisions/0002-license-pending.md](docs/decisions/0002-license-pending.md).
 
-The playbook includes attributions to GitLab's AI-assisted development handbook, the Dave Farley and EXACT Coding interviews supplied for the research, and the `n8n-job-monitor` case study. This is an independent synthesis, not an official GitLab publication.
+The playbook includes attributions to GitLab's AI-assisted development handbook, the Dave Farley and EXACT Coding interviews supplied for the research, the `n8n-job-monitor` case study and the Speaking Coach handoff design case. This is an independent synthesis, not an official GitLab publication.
