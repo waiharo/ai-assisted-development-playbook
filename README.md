@@ -4,7 +4,7 @@ A practical operating framework for building reliable, scalable software with AI
 
 **Canonical source edition:** v1.2 (December 19, 2026). **Canonical source:** [PLAYBOOK.md](PLAYBOOK.md).
 
-**Latest verified published edition:** [v1.1 (December 1, 2026)](https://github.com/waiharo/ai-assisted-development-playbook/releases/tag/v1.1). Source edits on a topic branch or a merge do not publish a new release.
+**Latest verified published edition:** [v1.2 (December 23, 2026)](https://github.com/waiharo/ai-assisted-development-playbook/releases/tag/v1.2), with approved Markdown, Word and PDF assets. The source edition date remains December 19, 2026. Source edits on a topic branch or a merge do not publish a new release.
 
 ## Start here
 
@@ -34,7 +34,7 @@ A practical operating framework for building reliable, scalable software with AI
 ## Version control and releases
 
 - `main` contains the approved current edition. Proposed changes should use a topic branch and pull request.
-- The history includes distinct import commits for v1.0 and v1.1. The v1.1 GitHub Release is published with Markdown, Word and PDF assets. Verify future tags and releases directly before updating pointers.
+- The history includes distinct import commits for v1.0 and v1.1. The v1.2 GitHub Release is published with verified Markdown, Word and PDF assets; v1.1 remains intact. See the [v1.2 publication evidence](docs/release-notes/v1.2.md). Verify future tags and releases directly before updating pointers.
 - Only `PLAYBOOK.md` is edited. PDF and Word are release artifacts and should not be committed as competing sources.
 - A GitHub Release should link to its matching tag and attach reviewed Markdown, PDF and Word editions.
 - Run `python scripts/validate_playbook.py` and `python -m unittest discover -s tests -v` before opening a PR.
