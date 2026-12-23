@@ -8,10 +8,11 @@ The current goal is to publish and maintain one reviewed, practical playbook. Us
 - [x] Import verified v1.0 and v1.1 source revisions.
 - [x] Verify the GitHub Actions validation on `main` for v1.1.
 - [x] Publish [v1.1 GitHub Release](https://github.com/waiharo/ai-assisted-development-playbook/releases/tag/v1.1) with reviewed Markdown, Word and PDF attachments.
+- [x] Publish [v1.2 GitHub Release](https://github.com/waiharo/ai-assisted-development-playbook/releases/tag/v1.2) on December 23, 2026 (Africa/Nairobi), with all three approved assets verified by downloaded SHA-256 hashes and v1.1 preserved.
 
-## v1.2 proposal
+## v1.2 delivered scope
 
-Adopt the integrated development operating model, keeping the existing principles and safety controls. See the [implementation plan](plans/v1.2-hybrid-development.md) for scoped changes, evidence and release sequence. Review and merge through the active PR; generate and publish matching assets only after separate approval. Review actual release metadata before marking publication complete.
+The approved v1.2 edition adds the integrated development operating model while keeping the existing principles and safety controls. [PR #4](https://github.com/waiharo/ai-assisted-development-playbook/pull/4) merged the source; publication followed separate owner approval. See the [implementation plan](plans/v1.2-hybrid-development.md) for historical scope and acceptance criteria and the [release evidence](release-notes/v1.2.md) for verified publication. The playbook's six development process adoption stages remain separate from this product roadmap; live pilot evidence remains future work.
 
 ## Candidate improvements after v1.2
 

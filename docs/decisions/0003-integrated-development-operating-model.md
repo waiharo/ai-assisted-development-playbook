@@ -1,6 +1,6 @@
 # ADR 0003 — Integrated development operating model
 
-**Status:** Proposed for v1.2 review
+**Status:** Accepted in approved v1.2 source, merged through [PR #4](https://github.com/waiharo/ai-assisted-development-playbook/pull/4) on December 19, 2026
 
 **Date:** 2026-12-19
 
@@ -14,7 +14,7 @@ The playbook already establishes an AI-ready harness, example mapping, small-cha
 - Require GitHub Issues and Projects for every project. Consistent visibility; disproportionate administration for experiments and less portability.
 - Offer proportionate operating models with an integrated hybrid reference. Versioned specifications and evidence remain portable; a chosen tracker owns execution coordination when justified.
 
-## Proposed decision
+## Decision
 
 Adopt the third option. Add Coordinate to the existing operating capabilities, preserve the nine phases and four maturity dimensions, and define a separate process adoption roadmap. Treat GitHub as a reference, not a mandatory platform. Use one work record and an explicit recorded authority policy. Start with one active operator, current-head verification and independent review; increase automation or parallelism only when measured benefit, maturity and recovery justify it.
 

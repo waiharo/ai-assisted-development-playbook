@@ -1,16 +1,17 @@
 # Repository status
 
-**As of:** 2026-12-19 (Africa/Nairobi)
+**As of:** 2026-12-23 (Africa/Nairobi)
 
-- **Canonical document in this tree:** `PLAYBOOK.md`, v1.2 source edition proposed through a topic branch and PR. The authoritative approved source is the default branch.
-- **Latest verified published edition:** [v1.1](https://github.com/waiharo/ai-assisted-development-playbook/releases/tag/v1.1), published December 1, 2026 with Markdown, Word and PDF assets. Historical source revisions remain in Git.
-- **Proposed change:** [v1.2 implementation plan](docs/plans/v1.2-hybrid-development.md). Use the live PR and its CI for review progress, test status and head evidence; the plan describes scope and acceptance.
-- **Release assets:** v1.2 assets are pending separate approval, generation and visual review from the approved canonical source. No v1.2 tag or release is created by an edition change.
+- **Canonical document in this tree:** `PLAYBOOK.md`, approved v1.2 source edition dated December 19, 2026, merged through [PR #4](https://github.com/waiharo/ai-assisted-development-playbook/pull/4). The authoritative approved source is the default branch.
+- **Latest verified published edition:** [v1.2](https://github.com/waiharo/ai-assisted-development-playbook/releases/tag/v1.2), published December 23, 2026 at 13:11:06 Africa/Nairobi as the latest stable release in the private repository. v1.1 and historical tags remain intact.
+- **Release source:** tag `v1.2` resolves to approved commit `a916ff79ee621cecfba72d736cb67d25f94bc180`. The [implementation plan](docs/plans/v1.2-hybrid-development.md) records the approved scope and acceptance criteria.
+- **Release assets:** the three owner-approved Markdown, Word and PDF files were uploaded without regeneration. Fresh downloads before and after publication matched the approved SHA-256 manifest; see [publication evidence](docs/release-notes/v1.2.md).
 
-## Next publication actions
+## Next actions
 
-1. Review the proposed v1.2 changes and actual PR checks, and approve merge under the repository policy.
-2. After merge and separate publication authorization, generate and review matching Markdown, Word and PDF assets and publish the verified v1.2 release.
-3. Reconcile release links and source status against actual GitHub records, and keep v1.1 history intact.
+1. Review the publication reconciliation PR and its current-head checks; merge requires explicit owner approval.
+2. Scope future improvements separately through the roadmap and linked work records.
+
+GitHub returned HTTP 403 for ruleset and branch-protection inspection because these controls require a plan upgrade for this private repository. Explicit approval and current-head review remain the manual policy; remote enforcement was not verified.
 
 Licensing and public visibility remain separate decisions. Automatic publication and standalone generated templates remain future candidates. See [the roadmap](docs/roadmap.md) and [publishing guide](docs/PUBLISHING.md).
