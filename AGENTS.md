@@ -37,6 +37,15 @@ Maintain a clear, well-sourced, practical playbook for AI-assisted software deve
 - Do not weaken validation checks merely to obtain green results; explain and get review for contract/test changes. Do not treat an AI review or old check as approval of a new head.
 - An instruction file is guidance, not a security boundary; use GitHub permissions and CI for enforcement.
 
+## Maintenance
+
+- **Owner:** repository owner (`waiharo`).
+- **Every PR:** CI runs the validator and tests; check whether README, STATUS, CHANGELOG or roadmap pointers are affected.
+- **Monthly:** harness review using PLAYBOOK Template N. Confirm the commands above still run, STATUS and README pointers match live releases and PRs, decision and roadmap status are current, and source links still resolve. Propose retiring instructions that no longer earn their place.
+- **After a release or merge that changes publication state:** reconcile README, STATUS, CHANGELOG, roadmap and PUBLISHING in one reviewed PR.
+- **Reviews filed at:** `docs/reviews/YYYY-MM.md`. Last review and next due date live in `STATUS.md`.
+- A review proposes changes through a PR; it never deletes tests, weakens checks or merges on its own.
+
 ## Completion evidence
 
 A task is complete only when the changes are explained, required checks pass, the diff is reviewed, and any known limitations are stated. Do not claim remote publication unless verified.

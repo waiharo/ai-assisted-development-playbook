@@ -542,6 +542,8 @@ Repository knowledge and controls deteriorate unless somebody maintains them. Us
 | Monthly | Verify `AGENTS.md` commands, ADR status, ownership, restore/runbook steps | Evidence-backed update proposal |
 | After incident | Why did checks miss this? What recurrence test is needed? | New fixture/test and reviewed runbook revision |
 
+**Record the schedule in the repository, not in memory.** A cadence that exists only in this playbook will be skipped. Write the project's chosen cadence, its owner and where reviews are filed into the Maintenance section of `AGENTS.md` (Template B). Record the last review and the next due date in `STATUS.md` (Template C). File each harness review (Template N) with the project's other work records: a dated `docs/reviews/YYYY-MM.md` for repository-only tracking, or a labeled issue or PR for a live tracker. A recorded schedule is still a reminder, not enforcement; add a scheduled issue or CI reminder only when the project's adoption stage justifies the automation.
+
 Do not let a maintenance agent silently delete tests, auto-merge dependency changes, rewrite authoritative requirements, or make production changes. Maintenance is part of delivery quality, not cosmetic cleanup.
 
 
@@ -652,6 +654,12 @@ If artifacts conflict, report the conflict; do not silently choose.
 - No unresolved critical failures, secret exposure or unauthorized changes.
 - Diff and limitations explained; applicable current-head review/approval, CI, issue status and next steps recorded. Keep separate live gates open until verified.
 
+## Maintenance
+- Owner: [name or role]
+- Cadence: every PR [checks]; weekly/biweekly [checks]; monthly [harness review, Template N]; after incident [recurrence test]
+- Reviews filed at: [docs/reviews/YYYY-MM.md / tracker label]
+- Last review and next due date: STATUS.md
+
 ## Real commands
 - Validate: [fill in]
 - Test: [fill in]
@@ -675,6 +683,7 @@ For repository-only tracking, use the sections below as the authoritative checkp
 - Canonical source: [path]
 - Environment / branch: [details]
 - Last verified test: [command, result, date]
+- Last harness review: [date, link] — next due: [date]
 
 ## Blockers and known gaps
 - [Problem] — [impact] — [owner / next action]
@@ -942,6 +951,8 @@ Date: [date]
 ```markdown
 # Monthly repository / harness review — [date]
 
+Filed at: [location named in AGENTS.md Maintenance] · Reviewer: [name] · Previous review: [link]
+
 ## Inputs
 - CI trend, flaky tests, security/dependency alerts, recent incidents
 - AGENTS.md and actual test/build commands
@@ -959,6 +970,7 @@ Date: [date]
 
 ## Approval
 No automatic deletion, test weakening, deployment, or merge. Record approved PRs.
+Next review due: [date] — update STATUS.md.
 ```
 
 
