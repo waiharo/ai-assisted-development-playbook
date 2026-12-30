@@ -2,7 +2,7 @@
 
 ## Current state and source
 
-The private repository is `waiharo/ai-assisted-development-playbook`. [v1.2](https://github.com/waiharo/ai-assisted-development-playbook/releases/tag/v1.2) is the latest verified published edition, published December 23, 2026 (Africa/Nairobi), with the three approved Markdown, Word and PDF assets. Its tag resolves to approved source commit `a916ff79ee621cecfba72d736cb67d25f94bc180`; `PLAYBOOK.md` retains its December 19, 2026 source edition date. See [publication evidence and asset hashes](release-notes/v1.2.md). v1.1 remains intact. An edition change or PR merge does not create a tag or publish a release. Preserve the published history.
+The private repository is `waiharo/ai-assisted-development-playbook`. [v1.3](https://github.com/waiharo/ai-assisted-development-playbook/releases/tag/v1.3) is the latest verified published edition, published December 30, 2026 (Africa/Nairobi), with the three approved Markdown, Word and PDF assets. Its tag resolves to approved source commit `49b4d8c7630d117e5ebae03b7b9cdd235353b0bd`; `PLAYBOOK.md` carries the December 30, 2026 source edition date. See [publication evidence and asset hashes](release-notes/v1.3.md). v1.1 and v1.2 remain intact. An edition change or PR merge does not create a tag or publish a release. Preserve the published history.
 
 ## Validate before publication
 
@@ -27,24 +27,24 @@ gh release list --repo waiharo/ai-assisted-development-playbook
 git tag --list
 ```
 
-The v1.2 tag and release already exist. Verify any existing tag and its peeled commit, release state, notes and downloaded assets; do not overwrite, move or duplicate release tags or attachments. If an existing release is incompatible or its outcome is uncertain, stop for review. The commands below document the v1.2 sequence; adapt the version and paths only for a new approved release. Skip creation for an existing verified tag or release.
+The v1.2 and v1.3 tags and releases already exist. Verify any existing tag and its peeled commit, release state, notes and downloaded assets; do not overwrite, move or duplicate release tags or attachments. If an existing release is incompatible or its outcome is uncertain, stop for review. The commands below document the v1.3 sequence; adapt the version and paths only for a new approved release. Skip creation for an existing verified tag or release.
 
 ```bash
-git tag -a v1.2 <verified-v1.2-source-commit-sha> -m "Playbook v1.2"
-git push origin v1.2
-gh release create v1.2 \
-  /path/to/AI_Assisted_Software_Development_Playbook_v1.2.md \
-  /path/to/AI_Assisted_Software_Development_Playbook_v1.2.pdf \
-  /path/to/AI_Assisted_Software_Development_Playbook_v1.2.docx \
+git tag -a v1.3 <verified-v1.3-source-commit-sha> -m "Playbook v1.3"
+git push origin v1.3
+gh release create v1.3 \
+  /path/to/AI_Assisted_Software_Development_Playbook_v1.3.md \
+  /path/to/AI_Assisted_Software_Development_Playbook_v1.3.pdf \
+  /path/to/AI_Assisted_Software_Development_Playbook_v1.3.docx \
   --repo waiharo/ai-assisted-development-playbook \
-  --title "AI-Assisted Software Development Playbook v1.2" \
+  --title "AI-Assisted Software Development Playbook v1.3" \
   --notes-file /path/to/approved-release-notes.md --verify-tag --draft
 ```
 
 Before publishing, download all three draft attachments into a fresh directory with `gh release download`, verify their actual SHA-256 hashes against the approved manifest, and confirm exact tag resolution, notes, asset inventory and draft metadata. After successful verification, publish as latest stable:
 
 ```bash
-gh release edit v1.2 --repo waiharo/ai-assisted-development-playbook --draft=false --latest
+gh release edit v1.3 --repo waiharo/ai-assisted-development-playbook --draft=false --latest
 ```
 
 Use the actual approved release notes, matching assets, permissions and release policy for the version being published. Re-read live metadata and latest stable state, verify tag resolution, and download the published attachments into another fresh directory to compare actual hashes. Confirm private visibility and preservation of prior tags and releases. Update the published pointers in README and STATUS, mark the changelog with the actual GitHub publication date in Africa/Nairobi (separate from the source edition date), and reconcile the roadmap through a reviewed PR. Verify CI on its actual head and leave it open until explicit merge approval. If a release operation returns an uncertain outcome, check the actual tag/release and assets before retrying. A release in a private repo does not imply public publication or permission to reuse.
