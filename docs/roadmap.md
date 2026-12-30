@@ -14,14 +14,19 @@ The current goal is to publish and maintain one reviewed, practical playbook. Us
 
 The approved v1.2 edition adds the integrated development operating model while keeping the existing principles and safety controls. [PR #4](https://github.com/waiharo/ai-assisted-development-playbook/pull/4) merged the source; publication followed separate owner approval. See the [implementation plan](plans/v1.2-hybrid-development.md) for historical scope and acceptance criteria and the [release evidence](release-notes/v1.2.md) for verified publication. The playbook's six development process adoption stages remain separate from this product roadmap; live pilot evidence remains future work.
 
-## Candidate improvements after v1.2
+## v1.3 source scope (not yet published)
+
+The v1.3 source edition simplifies the core without removing rules: plain-language operating models that absorb the six-stage roadmap, a Non-negotiables box, and coordination detail, templates and the Speaking Coach case moved to Appendices A–C. Scope and decisions: [simplification plan](plans/simplification-proposal.md) and [ADR 0004](decisions/0004-plain-language-operating-models.md). Draft notes: [v1.3 release notes](release-notes/v1.3.md). Publication needs separate owner approval.
+
+## Candidate improvements
 
 - Extract Templates A–R as independently usable files **only if their contents remain linked to the master**.
-- Pilot the four operating models with real maintained projects; gather evidence of handoff quality and tracking overhead before refining guidance.
+- Pilot the four operating models (Try it, Keep it, Grow it, Scale it) with real maintained projects; gather evidence of handoff quality and tracking overhead before refining guidance.
 - Add verified worked examples of n8n workflows, Python scripts, skills and web applications.
 - Automate PDF and Word generation with visual QA and version-consistency checks.
 - Create a small starter repository or preset for each justified development model without unnecessary folders.
 - Evaluate source-link integrity checks, instruction/decision drift and reliable coordination automation based on observed needs.
-- Simplify the core playbook by relocating scaling material, merging overlapping frameworks and stating repeated rules once. Proposed scope: [simplification proposal](plans/simplification-proposal.md).
+- Pilot the "stay here if" and "move up when" guidance, especially for the Scale it add-ons 4a–4c, before refining it.
+- Consider a follow-up trim toward the plan's ~8,500-word core target, without rewording rules.
 
-No candidate improvement is an approved requirement until it has scope and acceptance criteria. Do not equate the playbook edition number with the project's six development adoption stages.
+No candidate improvement is an approved requirement until it has scope and acceptance criteria. Do not equate the playbook edition number with a project's operating model.

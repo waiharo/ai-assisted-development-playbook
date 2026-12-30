@@ -11,7 +11,7 @@
 
 ## Next actions
 
-1. Review the open PR that records the maintenance cadence; merge requires explicit owner approval.
+1. Decide whether to publish v1.3 (work package P6). Use the checklist in the [draft v1.3 release notes](docs/release-notes/v1.3.md); publication needs explicit owner approval.
 2. Run the first monthly harness review (Template N) and record its date here.
 3. Scope future improvements separately through the roadmap and linked work records.
 
