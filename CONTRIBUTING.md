@@ -25,6 +25,7 @@ This is a documentation-first repository. Contributions should improve practical
 - Preserve source attribution and functional hyperlinks.
 - Mark examples as illustrative and do not represent unsupported claims as verified findings.
 - Prioritize clarity, small changes and proportionate ceremony over framework proliferation.
+- Keep table formats the validator relies on. From v1.3, the operating models table needs a header row starting `| Model |` with "Move up when" and "Stay here if" columns, model rows starting `| 1 — `, and Scale it add-on rows starting `| 4a — `. See the comment in `scripts/validate_playbook.py` before reformatting it.
 
 ## Versioning
 

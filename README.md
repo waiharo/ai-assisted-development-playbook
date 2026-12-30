@@ -8,7 +8,7 @@ A practical operating framework for building reliable, scalable software with AI
 
 ## Start here
 
-1. Read [PLAYBOOK.md](PLAYBOOK.md), which contains the full framework, mental models, examples, checklists and Templates A–R.
+1. Read [PLAYBOOK.md](PLAYBOOK.md), which contains the full framework, principles and non-negotiables, examples, checklists and Templates A–R.
 2. Use Part II of the playbook for copy-ready templates. They intentionally live in the master document until standalone templates have been reviewed for a future edition.
 3. Review [CHANGELOG.md](CHANGELOG.md) for edition changes, [docs/roadmap.md](docs/roadmap.md) for candidate improvements and the [v1.2 implementation plan](docs/plans/v1.2-hybrid-development.md).
 4. For changes, follow [CONTRIBUTING.md](CONTRIBUTING.md) and the guardrails in [AGENTS.md](AGENTS.md).

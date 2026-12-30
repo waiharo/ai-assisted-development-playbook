@@ -44,7 +44,7 @@
 | T5 | Drop the "AI-native vs GitHub-native" labels, or reduce them to one sentence. | They aren't needed to apply anything. | §1 |
 | T6 | Shorten "Verifying merge controls" to its rule (prove that a failing required check blocks a merge, and record current-head evidence) plus the manual-policy exception. | The rule is buried in a long paragraph. | §7 |
 | T7 | Cut the delegation-authority table to its key rows: scope and rule changes, access and production, merge, and release. Fold the routine rows into one line. | The routine rows restate the risk matrix. | §8 |
-| T8 | Move the Speaking Coach design case to a worked-examples appendix, alongside the n8n job-monitor example. | The playbook itself says its delivery has not been proven. | §11 |
+| T8 | Move the Speaking Coach design case to Appendix C (worked examples). The n8n job-monitor example stays in §6, where it teaches example mapping (owner decision on PR #9). | The playbook itself says the Speaking Coach delivery has not been proven. | §11 |
 
 ### Merged operating models (C2, owner decision D1)
 
