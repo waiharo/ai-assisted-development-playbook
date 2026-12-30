@@ -9,6 +9,16 @@ Source changes merged after the v1.2 release. Not published; a version and relea
 - Section 9 now says to record the maintenance cadence, owner, review location, last review and next due date in the repository rather than relying on memory.
 - Template B (`AGENTS.md`) gains a Maintenance section; Template C (`STATUS.md`) records the last and next harness review; Template N records where it is filed and when the next review is due.
 
+Toward v1.3 ([simplification plan](docs/plans/simplification-proposal.md), work package P3). The edition label stays v1.2 until the v1.3 restructure lands.
+
+- Section 2 adds a **Non-negotiables** box that states six rules once; three restatements elsewhere now point to it.
+- The one-page model's operating loop uses the nine phase names from Section 5; the six capabilities are framed as a gap checklist.
+- The five mental models are folded into "Two reinforcing loops", keeping each idea.
+- Section 4 merges the two context tables into one; the permission progression moves to Section 8's default safeguards.
+- Section 7's merge-control verification and Section 8's delegation table are condensed without dropping a requirement.
+- The four-week sprint becomes the adoption plan's proof checklist.
+- Template B is trimmed; every safeguard and section is kept.
+
 ## [1.2] - 2026-12-23
 
 Approved source edition dated 2026-12-19. Published privately on 2026-12-23 (Africa/Nairobi) with verified Markdown, Word and PDF assets; see the [publication evidence](docs/release-notes/v1.2.md).

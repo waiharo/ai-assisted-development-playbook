@@ -38,7 +38,7 @@ The following are *recommended practices*, not mandatory bureaucracy. Scale the 
 
 ## 1. The one-page model
 
-A reliable AI-assisted development process has six capabilities:
+A reliable AI-assisted development process has six capabilities. Use them as a checklist to spot gaps; the work itself runs through the nine phases in Section 5.
 
 | Capability | Question to answer | Typical asset or record |
 | --- | --- | --- |
@@ -52,10 +52,12 @@ A reliable AI-assisted development process has six capabilities:
 **The operating loop**
 
 ```text
-UNDERSTAND → EXAMPLES → TESTABLE SPEC → PLAN / COORDINATE
-      ↑                                         ↓
-    LEARN ← OPERATE ← RELEASE ← VERIFY ← IMPLEMENT
+0 PREPARE → 1 UNDERSTAND → 2 EXAMPLE-MAP → 3 SPECIFY → 4 PLAN
+    ↑                                                      ↓
+8 LEARN AND HAND OFF ← 7 REVIEW AND RELEASE ← 6 VERIFY ← 5 BUILD
 ```
+
+These are the nine phases of Section 5. Operating the released system (monitoring, recovery, rollback) follows phase 7 through the release sequence in Section 8 and your runbooks.
 
 **The short version:** One behavior at a time: agree on examples, make a test that detects the missing behavior, implement, verify, review, commit, and update relevant project knowledge.
 
@@ -71,7 +73,7 @@ For a solo founder, one person may fulfill the product-owner and reviewer roles.
 
 ### Four development operating models
 
-**AI-native execution** organizes the engineering work around agents with durable context, bounded permissions, tests, and review. **GitHub-native work management** organizes work around repository issues, relationships, milestones, pull requests (PRs), and Projects. A project may use both. GitHub is the reference implementation in this guide; other trackers, GitLab, or repository-based task records can meet the same needs.
+Every model runs agents with durable context, bounded permissions, tests and review; models 2–4 add a work tracker. GitHub (issues, milestones, pull requests (PRs) and Projects) is the reference implementation in this guide; other trackers, GitLab, or repository-based task records can meet the same needs.
 
 | Model | Suitable work | Minimum coordination | Trade-off |
 | --- | --- | --- | --- |
@@ -80,7 +82,7 @@ For a solo founder, one person may fulfill the product-owner and reviewer roles.
 | 3 — Integrated hybrid | Long-lived products, integrations, dependencies, multiple releases or frequent handoffs | One live issue tracker, milestones and a shared Project or equivalent, PRs, CI and explicit ownership | More setup and coordination; gains visibility, continuity and traceability |
 | 4 — Highly automated hybrid | Mature workflows with recurring coordination or parallel work that warrants investment | Model 3 plus tested automation, bounded delegated execution, explicit concurrency controls as needed | Added permissions, cost and recovery complexity; justify automation with evidence |
 
-Use the least complex model that covers the project's current needs. Model 1 is a poor fit when work needs reliable release coordination or audit history. Model 3 is disproportionate for uncommitted prototypes with constantly changing scope. Model 4 requires demonstrated stable controls and operational ownership. Model selection does not grant permission to take a higher-risk action. A solo founder can use Model 3 with one coding agent and lightweight triage. Templates O and P and Section 11 explain how to adopt and evolve the model.
+Use the least complex model that covers the project's current needs. Model 1 is a poor fit when work needs reliable release coordination or audit history. Model 3 is disproportionate for uncommitted prototypes with constantly changing scope. Model 4 requires demonstrated stable controls and operational ownership. Model selection grants no extra permission (see Non-negotiables in Section 2). A solo founder can use Model 3 with one coding agent and lightweight triage. Templates O and P and Section 11 explain how to adopt and evolve the model.
 
 For a hybrid project, the owner establishes intent and priorities; agents carry out authorized work; the tracker records decisions, work ownership and progress; versioned source, checks and reviews provide independent evidence. Use the tracker directly rather than duplicating its backlog in the repository or a conversation.
 
@@ -93,6 +95,17 @@ For a hybrid project, the owner establishes intent and priorities; agents carry 
 5. **Make small, reversible changes.** Favor one coherent behavior per iteration and reviewable pull requests over sweeping rewrites.
 6. **Trust evidence, not completion claims.** A green test is evidence only for what that test actually covers. Review security, maintainability, data integrity, and operations separately.
 7. **Grant autonomy in proportion to risk.** Documentation changes and isolated prototypes are not the same as production migrations, payment logic, or credential changes.
+
+### Non-negotiables
+
+These rules hold at every operating model, risk level and maturity score. Later sections apply them in context; this is the one place they are stated together.
+
+1. **Instructions are guidance, not permission.** An instruction file, issue, Skill or prompt grants no access. Enforced permissions and access controls are the boundary.
+2. **Checks are evidence, not approval.** A green test, CI run or AI review is evidence only for what it covers at that commit. It does not approve a merge or a release.
+3. **No score, model or stage grants authority.** Maturity scores, operating models and adoption stages never authorize production writes or override the risk matrix.
+4. **Merge and release are separate decisions,** each explicitly authorized against current-head evidence.
+5. **Never silently weaken a control** (tests, acceptance criteria, golden fixtures, CI gates or logging) to make work pass.
+6. **One authoritative home per type of information.** When sources disagree, reconcile them; do not silently choose.
 
 ### Authoritative information ownership
 
@@ -115,17 +128,13 @@ Choose one authoritative home for each type of information before adding a track
 
 `STATUS.md` may maintain current work for a repository-only project. Once a live tracker owns it, keep the status file as a navigation pointer and stable handoff context. Initial issue seeds are a setup artifact. Do not keep them synchronized as a second backlog. An issue may clarify a feature's acceptance examples, but changing an approved business rule requires the corresponding specification decision and tests. Where artifacts disagree, establish the current authoritative state and reconcile the conflicting references; escalate actual product or risk decisions.
 
-### Five mental models
+### Two reinforcing loops
 
-**Repository as an operating system:** Documentation, policies, code, tests, and tools together form the environment in which agents work.
+The **delivery loop** produces software (the nine phases in Section 5); the **learning loop** improves how software is produced (observe → diagnose → document → add guardrail or test). Three ideas from the principles keep both loops working:
 
-**Repository as external memory:** Stable principles, evolving decisions, and temporary task context have separate homes; context should survive session resets.
-
-**Specification as a contract:** Describe *what* must happen using observable outcomes; leave design choices open unless there is a necessary constraint.
-
-**Agent as a controlled system:** Compare desired behavior with actual behavior through tests and observations. Short feedback loops make divergence cheaper to correct.
-
-**Two reinforcing loops:** The **delivery loop** produces software (specify → test → build → verify → release); the **learning loop** improves how software is produced (observe → diagnose → document → add guardrail or test).
+- **The repository is the agent's environment and memory.** Documentation, policies, code, tests and tools form the environment agents work in. Stable principles, evolving decisions and temporary task context have separate homes, so context survives session resets (principle 1).
+- **A specification is a contract.** Describe *what* must happen using observable outcomes; leave design choices open unless there is a necessary constraint (principles 2–3).
+- **The agent is a controlled system.** Compare desired with actual behavior through tests and observations; short feedback loops make divergence cheaper to correct (principle 6).
 
 ### The harness: context, constraints, and maintenance
 
@@ -237,28 +246,21 @@ In a hybrid repository, add `ROADMAP.md`, an optional `DEVELOPMENT-ROADMAP.md`, 
 
 ## 4. Layered context and agent instructions
 
-Context should be scoped by durability:
+Context differs by how long it lasts and where it applies. Give each kind one home:
 
-| Layer | Examples | Maintenance pattern |
-| --- | --- | --- |
-| **Stable** | Architecture, security boundaries, coding style, test commands | Update after deliberate decisions |
-| **Evolving** | Current milestones, open incidents, tradeoffs, dependencies | Update at meaningful checkpoints |
-| **Task-specific** | Objective, non-goals, acceptance scenarios, allowed files | Include in issue or task brief |
+| Layer | Examples | Where it lives | Maintenance pattern |
+| --- | --- | --- | --- |
+| **Stable** | Architecture, security boundaries, coding style, build and test commands | Repository docs and a concise root `AGENTS.md`; module instructions only where a subproject genuinely differs (for example, a Python service versus n8n workflow exports) | Update after deliberate decisions |
+| **Evolving** | Current milestones, open incidents, tradeoffs, dependencies | The work tracker or `STATUS.md`, plus decision records | Update at meaningful checkpoints |
+| **Task-specific** | Objective, non-goals, approved behavior, acceptance scenarios, allowed files, evidence | The issue or task brief | Include in issue or task brief |
+
+User-wide (global) settings hold personal defaults such as communication style; never put project secrets or architecture there.
 
 Keep root `AGENTS.md` short and operational. Where different agents need native files (e.g., `CLAUDE.md`, GitHub Copilot instructions), refer to shared canonical documentation rather than copying conflicting policies.
 
 **A good agent entry sequence:** `README.md` → `AGENTS.md` → `STATUS.md` → authoritative task/issue and existing branch or PR → relevant spec and tests → only the files needed for the current task. Verify the actual remote and working tree, inspect ownership and the latest review/check evidence before selecting new work.
 
-**Permission design:** Read-only discovery first; write to a feature branch; test against fake or staging data; open a pull request; obtain approval for production, deletion, publication, secrets, permissions, or irreversible changes. Instructions are helpful but do not replace enforced access controls.
-
-### Two axes of context: scope and lifespan
-
-The **lifespan** table above distinguishes durable versus temporary knowledge. A second axis is **scope**: user-wide preferences (global), project rules (repository), and module-specific instructions (subdirectory). These axes are complementary, not alternative hierarchies.
-
-- **Global:** Personal defaults such as communication style; avoid putting project secrets or architecture here.
-- **Repository:** Build/test commands, structure, project constraints, and links to authoritative docs. Keep `AGENTS.md` concise.
-- **Module:** Add instructions only when a subproject genuinely differs, such as a Python service versus n8n workflow exports.
-- **Task:** Approved behavior, scope, files and evidence for this change; usually in an issue or task brief.
+**Permissions:** follow the default permission progression and risk matrix in Section 8.
 
 **Agent Skills versus tool integrations:** Use a Skill for a reusable procedure (for example, acceptance-test planning or PR review). Use a connector/MCP tool when live access to a service is required. A Skill is not permission to access or modify that service. Grant and review tool permissions separately.
 
@@ -415,9 +417,12 @@ Change proposed → fast tests + safety + contracts
 
 ### Verifying work-management and merge controls
 
-Review the actual target branch, required check names, permissions, repository visibility and account capabilities. Where supported, use protected branches or equivalent rules: feature-branch PRs, named required checks, restrictions on destructive pushes, review and approval rules. Use checks that actually execute the relevant tests. A successful or skipped status, or a manual checklist alone, is insufficient evidence that the intended test ran. Record actual results at the current PR head; revalidate if the head or relevant base changes. Use a trusted test environment for credentialed checks.
+Check the real settings: target branch, required check names, permissions, repository visibility and account capabilities. Where supported, use protected branches or equivalent rules (feature-branch PRs, named required checks that actually run the relevant tests, no destructive pushes, review and approval rules). A successful or skipped status, or a manual checklist alone, does not prove the intended test ran.
 
-Prove that a deliberately failing required check prevents an unauthorized merge using an authorized disposable branch or repository and restore the check afterwards. Confirm review and approval behavior separately. An owner may use an explicitly documented manual review/merge policy when platform enforcement or distinct reviewers are unavailable, subject to risk and applicable obligations. Disclose that limitation, record the approved alternative and demonstrate it. Never silently weaken rules or use an administrator bypass to declare the gate passed. No automated test or AI reviewer grants release authority.
+- **Prove the gate once:** on an authorized disposable branch or repository, show that a deliberately failing required check blocks an unauthorized merge, then restore the check. Confirm review and approval behavior separately.
+- **Evidence is per head:** record actual results at the current PR head; revalidate if the head or relevant base changes. Run credentialed checks only in a trusted test environment.
+- **Without platform enforcement or distinct reviewers:** the owner may adopt an explicitly documented manual review and merge policy, subject to risk and applicable obligations. Disclose the limitation, record the approved alternative and demonstrate it.
+- **Never** silently weaken rules or use an administrator bypass to declare the gate passed. No automated test or AI reviewer grants release authority.
 
 ### Development workflow acceptance scenarios
 
@@ -445,6 +450,7 @@ A green suite cannot automatically establish good architecture, security, privac
 
 **Default safeguards**
 
+- Follow the default permission progression: read-only discovery first; write to a feature branch; test against fake or staging data; open a pull request; obtain approval for production, deletion, publication, secrets, permissions, or irreversible changes. Instructions do not replace enforced access controls (see Non-negotiables).
 - Do not commit secrets, tokens, raw customer data, or credential-bearing exports.
 - Do not develop against production data when staging or fixtures are available.
 - Use least-privilege credentials and limit tool/MCP scope.
@@ -456,12 +462,11 @@ A green suite cannot automatically establish good architecture, security, privac
 
 ### Delegation, claim ownership and merge authority
 
-Set the default decision boundary once for each project, record the authorized repository and environment and apply the risk matrix to each change. An issue or instruction file does not confer service permissions.
+Set the default decision boundary once for each project, record the authorized repository and environment and apply the risk matrix to each change. An issue or instruction file grants no service permissions (Non-negotiable 1).
 
 | Decision or action | Recommended authority |
 | --- | --- |
-| Inspect code and work records; resume or select eligible work; make routine implementation decisions | Agent within authorized scope |
-| Create branches/PRs, write tests, diagnose, correct defects, maintain docs and update the applicable issue or tracker | Agent within delegated scope and approved environment |
+| Routine work: inspect code and work records; resume or select eligible work; make routine implementation decisions; create branches and PRs; write tests; diagnose and correct defects; maintain docs; update the applicable issue or tracker | Agent within delegated scope and approved environment |
 | Change product priorities, committed scope, business rules, accepted architecture, material contracts or protected tests | Owner-approved decision with evidence and appropriate regression coverage |
 | Add access, live credentials, spending beyond budget, destructive actions, production data or deployment | Specific owner authorization or an explicitly authorized operation under the risk matrix |
 | Merge a reviewed PR | Owner or expressly delegated actor following recorded policy; current-head evidence and applicable human approval |
@@ -482,7 +487,7 @@ Before increasing autonomy, assess four independent dimensions (0 = absent, 1 = 
 | **Testing depth** | Unit plus relevant contract, integration, acceptance or golden checks |
 | **Review practice** | Review ownership, checklist and independent approval for higher-risk changes |
 
-**Decision rule:** Do not scale autonomy or parallel agents merely because a model is capable. First strengthen the weakest dimension. No maturity score authorizes production writes or overrides permissions and risk-based human approval.
+**Decision rule:** Do not scale autonomy or parallel agents merely because a model is capable. First strengthen the weakest dimension. No maturity score grants authority (Non-negotiable 3).
 
 ### Roles without unnecessary agent swarms
 
@@ -611,60 +616,43 @@ Implement small, reviewable changes that satisfy approved requirements.
 Optimize for verified, maintainable behavior, not generated code volume.
 
 ## Read first
-1. README.md
-2. STATUS.md
-3. Relevant specs, contracts and tests
-4. Only the source files needed for the task
+README.md → STATUS.md → relevant specs, contracts and tests → only the source files the task needs.
 
 ## Source of truth
-- Canonical implementation: src/
-- Approved behavior: specs/ and protected acceptance tests
-- Business rules: config/
-- Current work: [active tracker / local task list]; workflow status: [authoritative field]
-- Handoff pointer: STATUS.md
-- Operating model and merge policy: [link or concise project policy]
-- Prior decisions: docs/decisions/
+- Code: src/ · Approved behavior: specs/ and protected acceptance tests · Business rules: config/
+- Current work: [tracker or local task list]; status field: [name]; handoff pointer: STATUS.md
+- Operating model and merge policy: [link or concise policy] · Decisions: docs/decisions/
 If artifacts conflict, report the conflict; do not silently choose.
 
 ## Required workflow
-1. Inspect repository/remote, local edits, task claim, branch, existing PR and current evidence.
-2. Resume actionable owned work; otherwise select eligible approved Ready work. Restate outcome, scope, risks and acceptance cases; propose a small plan before broad edits.
-3. Add or identify a test that detects the intended behavior.
-4. Prefer red -> green -> refactor in small increments.
-5. Run focused checks, then the agreed regression suite.
-6. Inspect unintended changes and report test evidence.
-7. Ask an independent reviewer to challenge relevant changes against the approved spec.
-8. Update the authoritative issue/PR or local checkpoint at material state changes; reconcile blockers and dependent readiness.
-9. If remote access fails, journal pending actions privately and reconcile against live state before retrying (Template Q).
+1. Inspect the repository and remote, local edits, task claim, branch, existing PR and current evidence. Resume actionable owned work first; otherwise select eligible approved Ready work.
+2. Restate outcome, scope, risks and acceptance cases; propose a small plan before broad edits.
+3. Add or identify a test that detects the intended behavior; work red -> green -> refactor in small increments.
+4. Run focused checks, then the agreed regression suite; inspect unintended changes and report test evidence.
+5. Ask an independent reviewer to challenge relevant changes against the approved spec.
+6. Update the issue/PR or local checkpoint at material state changes; reconcile blockers and dependent readiness.
+7. If remote access fails, journal pending actions privately and reconcile against live state before retrying (Template Q).
 
 ## Safety and permissions
-- Do not read, print or commit secrets or production customer data.
-- Do not delete assets, modify production data, deploy, publish schedules,
-  change credentials or permissions without explicit authorization.
-- Do not weaken protected tests or acceptance criteria without approval.
-- Use staging/test data by default. Preserve existing work and backups.
-- Work on a branch; reuse existing PRs for resumed work. Do not take ambiguous claims or overwrite existing work.
-- Within authorized scope, routine changes, test execution, and tracker updates are delegated. Escalate scope, material contract/risk changes and high-impact operations.
+- Never read, print or commit secrets or production customer data. Use staging/test data by default.
+- Without explicit authorization, do not delete assets, modify production data, deploy, publish schedules, or change credentials or permissions.
+- Do not weaken protected tests or acceptance criteria without approval; do not change CI gates or regenerate approved golden fixtures solely to make a build pass.
+- Work on a branch and reuse existing PRs for resumed work. Do not take ambiguous claims or overwrite existing work. Preserve existing work and backups.
+- Routine in-scope changes, test execution and tracker updates are delegated. Escalate scope, material contract/risk changes and high-impact operations.
 - Merge only under the recorded approval policy at the verified current head; release separately with explicit authority.
-- Do not change CI gates or regenerate approved golden fixtures solely to make a build pass.
 - Propose recurring improvements as reviewed tests, rules or docs; do not auto-merge agent-authored instructions.
 
 ## Definition of done
-- Acceptance criteria satisfied; relevant tests pass.
-- No unresolved critical failures, secret exposure or unauthorized changes.
-- Diff and limitations explained; applicable current-head review/approval, CI, issue status and next steps recorded. Keep separate live gates open until verified.
+Acceptance criteria satisfied and relevant tests pass; no unresolved critical failures, secret exposure or unauthorized changes; diff and limitations explained; applicable current-head review/approval, CI, issue status and next steps recorded. Keep separate live gates open until verified.
 
 ## Maintenance
-- Owner: [name or role]
+- Owner: [name or role] · Reviews filed at: [docs/reviews/YYYY-MM.md / tracker label] · Last review and next due date: STATUS.md
 - Cadence: every PR [checks]; weekly/biweekly [checks]; monthly [harness review, Template N]; after incident [recurrence test]
-- Reviews filed at: [docs/reviews/YYYY-MM.md / tracker label]
-- Last review and next due date: STATUS.md
 
 ## Real commands
-- Validate: [fill in]
-- Test: [fill in]
-- Build: [fill in]
+- Validate: [fill in] · Test: [fill in] · Build: [fill in]
 ```
+
 
 ## Template C — STATUS.md / current handoff
 
@@ -1159,14 +1147,16 @@ The Speaking Coach v1.2 handoff is a planned adaptive speaking practice system w
 
 The handoff was checked offline against its reference, fixtures and design inventory. Live GitHub provisioning, product implementation, real agent continuity and integration outcomes were pending at handoff. Use this example as a concrete design pattern to trial, with no inference of proven delivery performance. It complements the n8n Job Monitor example in Section 6.
 
-### Four-week adoption sprint (optional)
+### Proof checklist for the adoption plan
 
-| Week | Focus | Concrete proof before progressing |
+Move to the next step of the plan above only when its proof holds. If you want a time box, the first four rows fit a four-week sprint.
+
+| Step | Also set up | Proof before moving on |
 | --- | --- | --- |
-| **1. Orient** | Canonical source; accurate README/AGENTS/STATUS; real test commands | A fresh agent identifies current files, boundaries and how to run checks |
-| **2. Verify** | Write one approved acceptance scenario; characterize a legacy behavior; add golden fixture where useful | Known broken behavior fails; correct behavior passes without production data |
-| **3. Enforce** | Make fast tests, secret checks and contract tests run on every PR; add reviewer checklist | A deliberately broken test blocks the PR; unsafe change requires approval |
-| **4. Sustain** | Run a separate adversarial review; add learning-log promotion and maintenance checklist | Next agent resumes from files; recurring problem is converted into lasting control |
+| **Day 1** | Canonical source; accurate README/AGENTS/STATUS; real test commands | A fresh agent identifies current files, boundaries and how to run checks |
+| **First feature** | One approved acceptance scenario; characterize a legacy behavior; golden fixture where useful | Known broken behavior fails; correct behavior passes without production data |
+| **Next 2–3 features** | Fast tests, secret checks and contract tests on every PR; reviewer checklist | A deliberately broken test blocks the PR; an unsafe change requires approval |
+| **Before production and after the first incident** | A separate adversarial review; learning-log promotion; maintenance checklist | The next agent resumes from files; a recurring problem becomes a lasting control |
 
 For tiny prototypes, compress the steps. For high-risk systems, complete additional security, privacy, data-integrity and restore checks before increasing autonomy.
 
