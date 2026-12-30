@@ -11,7 +11,7 @@ Source changes merged after the v1.2 release. Not published; a version and relea
 
 Toward v1.3 ([simplification plan](docs/plans/simplification-proposal.md), work package P3). The edition label stays v1.2 until the v1.3 restructure lands.
 
-- Section 2 adds a **Non-negotiables** box that states six rules once; two restatements elsewhere now point to it.
+- Section 2 adds a **Non-negotiables** box that states six rules once; three restatements elsewhere now point to it.
 - The one-page model's operating loop uses the nine phase names from Section 5; the six capabilities are framed as a gap checklist.
 - The five mental models are folded into "Two reinforcing loops", keeping each idea.
 - Section 4 merges the two context tables into one; the permission progression moves to Section 8's default safeguards.
