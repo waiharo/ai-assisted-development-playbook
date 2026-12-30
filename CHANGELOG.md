@@ -2,6 +2,13 @@
 
 This file records approved **document editions**, not every repository maintenance commit. Historical document dates are preserved from the supplied playbooks; Git commit timestamps reflect the later import.
 
+## [Unreleased]
+
+Source changes merged after the v1.2 release. Not published; a version and release require separate owner approval. Proposed classification: minor (expanded templates).
+
+- Section 9 now says to record the maintenance cadence, owner, review location, last review and next due date in the repository rather than relying on memory.
+- Template B (`AGENTS.md`) gains a Maintenance section; Template C (`STATUS.md`) records the last and next harness review; Template N records where it is filed and when the next review is due.
+
 ## [1.2] - 2026-12-23
 
 Approved source edition dated 2026-12-19. Published privately on 2026-12-23 (Africa/Nairobi) with verified Markdown, Word and PDF assets; see the [publication evidence](docs/release-notes/v1.2.md).
