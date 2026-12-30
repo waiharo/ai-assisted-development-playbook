@@ -149,6 +149,11 @@ def _validate_v13(text: str, model_section: str) -> list[str]:
     in_b = re.findall(r'^## Template ([A-Z])\s*[—-]', text[start:end], re.M)
     if in_b != TEMPLATES:
         errors.append(f'Expected Templates A–R in Appendix B, found there: {in_b}')
+    # Table format the v1.3 checks rely on (see CONTRIBUTING.md once v1.3 lands):
+    # the operating models table header row starts with "| Model |" and includes
+    # "Move up when" and "Stay here if" columns; model rows start "| 1 — ", and
+    # Scale it add-on rows start "| 4a — ", "| 4b — ", "| 4c — " (em dash, spaces).
+    # Reformatting the table without updating these checks will fail validation.
     header = re.search(r'^\| Model \|.*$', model_section, re.M)
     for column in ('Move up when', 'Stay here if'):
         if not header or column not in header.group(0):
