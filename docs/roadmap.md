@@ -22,5 +22,6 @@ The approved v1.2 edition adds the integrated development operating model while 
 - Automate PDF and Word generation with visual QA and version-consistency checks.
 - Create a small starter repository or preset for each justified development model without unnecessary folders.
 - Evaluate source-link integrity checks, instruction/decision drift and reliable coordination automation based on observed needs.
+- Simplify the core playbook by relocating scaling material, merging overlapping frameworks and stating repeated rules once. Proposed scope: [simplification proposal](plans/simplification-proposal.md).
 
 No candidate improvement is an approved requirement until it has scope and acceptance criteria. Do not equate the playbook edition number with the project's six development adoption stages.
