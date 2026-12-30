@@ -22,8 +22,8 @@ class PlaybookTests(unittest.TestCase):
 
     def test_version_regression_is_caught(self):
         content = (ROOT/'PLAYBOOK.md').read_text(encoding='utf-8')
-        altered = content.replace('**Version:** 1.2', '**Version:** 1.1', 1)
-        self.assertTrue(any('not v1.2' in x for x in validator.validate(altered)))
+        altered = content.replace('**Version:** 1.3', '**Version:** 1.2', 1)
+        self.assertTrue(any('not v1.3' in x for x in validator.validate(altered)))
 
     def test_missing_new_template_is_caught(self):
         content = (ROOT/'PLAYBOOK.md').read_text(encoding='utf-8')
@@ -53,12 +53,16 @@ class PlaybookTests(unittest.TestCase):
         altered = content + '\n## Template R — duplicate\n'
         self.assertTrue(any('Templates A–R' in x for x in validator.validate(altered)))
 
-    def test_missing_adoption_stage_is_caught(self):
+    def test_missing_scale_it_addon_is_caught(self):
+        # Replaces the v1.2 six-stage check: stages 4-6 are now Scale it add-ons.
         content = (ROOT/'PLAYBOOK.md').read_text(encoding='utf-8')
-        altered = content.replace('| 6 — Multi-agent and portfolio coordination |',
-                                  '| Missing |', 1)
-        self.assertTrue(any('six development adoption stages' in x
-                            for x in validator.validate(altered)))
+        altered = content.replace('| 4c — Parallel and multi-agent work |', '| Missing |', 1)
+        self.assertTrue(any('add-ons 4a–4c' in x for x in validator.validate(altered)))
+
+    def test_missing_stay_here_column_in_playbook_is_caught(self):
+        content = (ROOT/'PLAYBOOK.md').read_text(encoding='utf-8')
+        altered = content.replace('| Move up when | Stay here if |', '| Move up when | Notes |', 1)
+        self.assertTrue(any('Stay here if' in x for x in validator.validate(altered)))
 
     def test_missing_coordinate_capability_is_caught(self):
         content = (ROOT/'PLAYBOOK.md').read_text(encoding='utf-8')
@@ -130,8 +134,8 @@ def make_v13() -> str:
 
 
 class V13ContractTests(unittest.TestCase):
-    """Checks for the planned v1.3 edition (ADR 0004). They use a synthetic
-    document because PLAYBOOK.md is still v1.2 until the content PR lands."""
+    """Checks for the v1.3 contract (ADR 0004) against a small synthetic document,
+    so each rule can be tested in isolation from the real playbook."""
 
     def errors(self, text):
         return validator.validate(text)
@@ -141,7 +145,7 @@ class V13ContractTests(unittest.TestCase):
 
     def test_unknown_edition_is_caught(self):
         altered = make_v13().replace('**Version:** 1.3', '**Version:** 1.4', 1)
-        self.assertTrue(any('not v1.2 or v1.3' in x for x in self.errors(altered)))
+        self.assertTrue(any('not v1.3' in x for x in self.errors(altered)))
 
     def test_missing_stay_here_column_is_caught(self):
         altered = make_v13().replace('| Stay here if |', '| Notes |', 1)
@@ -195,9 +199,6 @@ class V13ContractTests(unittest.TestCase):
         text = make_v13().replace(heading + '\n', '', 1)
         altered = text.replace('### Version history', '### Version history\n' + heading, 1)
         self.assertTrue(any('Appendix C' in x for x in self.errors(altered)))
-
-    def test_v12_stage_rules_do_not_apply_to_v13(self):
-        self.assertFalse(any('adoption stages' in x for x in self.errors(make_v13())))
 
 if __name__ == '__main__':
     unittest.main()

@@ -11,11 +11,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BOOK = ROOT / 'PLAYBOOK.md'
-EDITION = '1.2'
-# Transitional: v1.2 is the approved edition; v1.3 is the planned simplified edition
-# (docs/plans/simplification-proposal.md, ADR 0004). Each edition is checked by its own
-# contract. Drop '1.2' from EDITIONS when the v1.3 content PR lands.
-EDITIONS = ('1.2', '1.3')
+# v1.3 (ADR 0004, docs/plans/simplification-proposal.md). The transitional v1.2
+# contract was retired when the v1.3 content landed; v1.2 remains in Git history
+# and in its tagged release.
+EDITIONS = ('1.3',)
 TEMPLATES = list('ABCDEFGHIJKLMNOPQR')
 
 
@@ -47,10 +46,7 @@ def validate(text: str, files: list[str] | None = None) -> list[str]:
         errors.append(f'Expected four development models 1–4, found: {models}')
     if not re.search(r'^\| \*\*Coordinate\*\* \|', text, re.M):
         errors.append('Missing Coordinate capability')
-    if edition == '1.3':
-        errors.extend(_validate_v13(text, model_section.group(0) if model_section else ''))
-    else:
-        errors.extend(_validate_v12(text))
+    errors.extend(_validate_v13(text, model_section.group(0) if model_section else ''))
     scenario_ids = re.findall(r'^\| (W\d{2}) \|', text, re.M)
     if scenario_ids != [f'W{n:02}' for n in range(1, 11)]:
         errors.append(f'Expected workflow scenarios W01–W10, found: {scenario_ids}')
@@ -60,36 +56,6 @@ def validate(text: str, files: list[str] | None = None) -> list[str]:
         for file in files:
             if not (ROOT / file).exists():
                 errors.append(f'Missing required repository file: {file}')
-    return errors
-
-
-def _validate_v12(text: str) -> list[str]:
-    """The approved v1.2 contract, unchanged."""
-    errors: list[str] = []
-    parts = [m.group(1) for m in re.finditer(r'^# Part (I|II|III)\b', text, re.M)]
-    if parts != ['I', 'II', 'III']:
-        errors.append(f'Expected Parts I, II and III, found: {parts}')
-    roadmap_section = re.search(r'^### Development process roadmap.*?(?=^### Worked example)',
-                                text, re.M | re.S)
-    stages = re.findall(r'^\| ([1-6]) — ', roadmap_section.group(0) if roadmap_section else '', re.M)
-    if stages != list('123456'):
-        errors.append(f'Expected six development adoption stages 1–6, found: {stages}')
-    for heading in ['## 1. The one-page model', '## 7. Verification strategy',
-                    '## 8. Agent autonomy', '## 15. Final operating standard',
-                    '### Four development operating models',
-                    '### Authoritative information ownership',
-                    '### Issue lifecycle and task selection',
-                    '### Verifying work-management and merge controls',
-                    '### Development workflow acceptance scenarios',
-                    '### Delegation, claim ownership and merge authority',
-                    '### Session resumption and recovery',
-                    '### Development process roadmap',
-                    '### Worked example: Impromptu Speaking Coach handoff',
-                    '### Four-dimensional maturity assessment',
-                    '### Coordination readiness',
-                    '### Sources and attribution', '### Version history']:
-        if heading not in text:
-            errors.append(f'Missing required section: {heading}')
     return errors
 
 

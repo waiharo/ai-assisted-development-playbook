@@ -4,12 +4,12 @@ This file records approved **document editions**, not every repository maintenan
 
 ## [Unreleased]
 
-Source changes merged after the v1.2 release. Not published; a version and release require separate owner approval. Proposed classification: minor (expanded templates).
+Source changes merged after the v1.2 release, forming the v1.3 source edition (December 30, 2026). Not published; a release requires separate owner approval. Classification: minor, per [ADR 0004](docs/decisions/0004-plain-language-operating-models.md) (no rule removed; content only moves or is renamed).
 
 - Section 9 now says to record the maintenance cadence, owner, review location, last review and next due date in the repository rather than relying on memory.
 - Template B (`AGENTS.md`) gains a Maintenance section; Template C (`STATUS.md`) records the last and next harness review; Template N records where it is filed and when the next review is due.
 
-Toward v1.3 ([simplification plan](docs/plans/simplification-proposal.md), work package P3). The edition label stays v1.2 until the v1.3 restructure lands.
+Simplification, P3 ([plan](docs/plans/simplification-proposal.md)):
 
 - Section 2 adds a **Non-negotiables** box that states six rules once; three restatements elsewhere now point to it.
 - The one-page model's operating loop uses the nine phase names from Section 5; the six capabilities are framed as a gap checklist.
@@ -18,6 +18,14 @@ Toward v1.3 ([simplification plan](docs/plans/simplification-proposal.md), work 
 - Section 7's merge-control verification and Section 8's delegation table are condensed without dropping a requirement.
 - The four-week sprint becomes the adoption plan's proof checklist.
 - Template B is trimmed; every safeguard and section is kept.
+
+Restructure, P4:
+
+- The edition label becomes v1.3. The document is now Part I (operating framework), Part II (adoption guide), Appendix A (scaling to parallel work), Appendix B (templates A–R, with a starter set and add-later triggers) and Appendix C (worked examples).
+- The four operating models are renamed Try it, Keep it, Grow it and Scale it, keeping their numbers and old names in brackets. The six-stage development roadmap is folded in: stages 1–3 become each model's set-up, and stages 4–6 become the Scale it add-ons 4a–4c. Each model has "move up when" and "stay here if" columns; the old trade-offs are kept in the text below the table.
+- Appendix A receives the information-ownership table, the work-management scaling table, the issue lifecycle and claim rules, tracker outage and reconciliation (now its own heading), workflow acceptance scenarios and the coordination readiness questions. The core keeps short pointers and the "resume your own work first" rule.
+- The readiness scorecard gains a Coordination row, scored separately from the 20 points. GitLab's working styles move to Sources. Template O's adoption roadmap becomes an operating model plan.
+- The validator retires the transitional v1.2 contract and checks v1.3 only.
 
 ## [1.2] - 2026-12-23
 

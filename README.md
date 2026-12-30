@@ -2,15 +2,15 @@
 
 A practical operating framework for building reliable, scalable software with AI coding agents.
 
-**Canonical source edition:** v1.2 (December 19, 2026). **Canonical source:** [PLAYBOOK.md](PLAYBOOK.md).
+**Canonical source edition:** v1.3 (December 30, 2026), not yet published. **Canonical source:** [PLAYBOOK.md](PLAYBOOK.md).
 
 **Latest verified published edition:** [v1.2 (December 23, 2026)](https://github.com/waiharo/ai-assisted-development-playbook/releases/tag/v1.2), with approved Markdown, Word and PDF assets. The source edition date remains December 19, 2026. Source edits on a topic branch or a merge do not publish a new release.
 
 ## Start here
 
 1. Read [PLAYBOOK.md](PLAYBOOK.md), which contains the full framework, principles and non-negotiables, examples, checklists and Templates A–R.
-2. Use Part II of the playbook for copy-ready templates. They intentionally live in the master document until standalone templates have been reviewed for a future edition.
-3. Review [CHANGELOG.md](CHANGELOG.md) for edition changes, [docs/roadmap.md](docs/roadmap.md) for candidate improvements and the [v1.2 implementation plan](docs/plans/v1.2-hybrid-development.md).
+2. Use Appendix B of the playbook for copy-ready templates (a starter set and an add-later set). They intentionally live in the master document until standalone templates have been reviewed for a future edition.
+3. Review [CHANGELOG.md](CHANGELOG.md) for edition changes, [docs/roadmap.md](docs/roadmap.md) for candidate improvements and the [v1.3 simplification plan](docs/plans/simplification-proposal.md).
 4. For changes, follow [CONTRIBUTING.md](CONTRIBUTING.md) and the guardrails in [AGENTS.md](AGENTS.md).
 
 ## Repository map
