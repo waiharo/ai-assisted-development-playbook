@@ -1,6 +1,6 @@
 # ADR 0004 — Plain-language operating models with the adoption stages folded in
 
-**Status:** Proposed. It becomes accepted when the owner merges the PR that adds it. Once accepted, it amends [ADR 0003](0003-integrated-development-operating-model.md) and does not replace it.
+**Status:** Accepted, merged through [PR #8](https://github.com/waiharo/ai-assisted-development-playbook/pull/8) on December 30, 2026, and applied in the published v1.3 edition. It amends [ADR 0003](0003-integrated-development-operating-model.md) and does not replace it.
 
 **Date:** 2026-12-30
 

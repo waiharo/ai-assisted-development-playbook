@@ -2,9 +2,9 @@
 
 This file records approved **document editions**, not every repository maintenance commit. Historical document dates are preserved from the supplied playbooks; Git commit timestamps reflect the later import.
 
-## [Unreleased]
+## [1.3] - 2026-12-30
 
-Source changes merged after the v1.2 release, forming the v1.3 source edition (December 30, 2026). Not published; a release requires separate owner approval. Classification: minor, per [ADR 0004](docs/decisions/0004-plain-language-operating-models.md) (no rule removed; content only moves or is renamed).
+Approved source edition dated 2026-12-30. Published privately on 2026-12-30 (Africa/Nairobi) with verified Markdown, Word and PDF assets; see the [publication evidence](docs/release-notes/v1.3.md). Classification: minor, per [ADR 0004](docs/decisions/0004-plain-language-operating-models.md) (no rule removed; content only moves or is renamed).
 
 - Section 9 now says to record the maintenance cadence, owner, review location, last review and next due date in the repository rather than relying on memory.
 - Template B (`AGENTS.md`) gains a Maintenance section; Template C (`STATUS.md`) records the last and next harness review; Template N records where it is filed and when the next review is due.
@@ -49,6 +49,7 @@ Approved source edition dated 2026-12-19. Published privately on 2026-12-23 (Afr
 
 - Initial playbook covering operating principles, repository architecture, nine-phase workflow, verification, autonomy, handoffs, runbooks and templates A–J.
 
+[1.3]: https://github.com/waiharo/ai-assisted-development-playbook/releases/tag/v1.3
 [1.2]: https://github.com/waiharo/ai-assisted-development-playbook/releases/tag/v1.2
 [1.1]: https://github.com/waiharo/ai-assisted-development-playbook/compare/v1.0...v1.1
 [1.0]: https://github.com/waiharo/ai-assisted-development-playbook/tree/v1.0
