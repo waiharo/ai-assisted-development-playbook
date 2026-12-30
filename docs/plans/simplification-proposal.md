@@ -89,8 +89,8 @@ No model grants permission for a higher-risk action. The risk matrix and maturit
 
 ## Open questions
 
-- **Q1, version rule:** `CONTRIBUTING.md` classes substantial changes to document organization as major. Either record in ADR 0004 why this reorganization is a minor edition (no rule removed, relocation only), or amend the versioning rule in the same PR.
-- **Q2, ADR 0004 approval:** ADR 0004 must be drafted and approved before the content PR that merges the stages.
+- **Q1, version rule (resolved December 30, 2026):** keep the rule in `CONTRIBUTING.md`. [ADR 0004](../decisions/0004-plain-language-operating-models.md) records why this edition is minor.
+- **Q2, ADR 0004 approval:** [ADR 0004](../decisions/0004-plain-language-operating-models.md) is drafted and must be approved before the content PR that merges the stages.
 - **Q3, "stay here if" wording:** the draft lines above are reviewed in the content PR.
 
 ## Out of scope

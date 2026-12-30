@@ -4,6 +4,8 @@
 
 **Date:** 2026-12-19
 
+**Amended by:** [ADR 0004](0004-plain-language-operating-models.md) (proposed). It renames the models and folds the adoption stages into them. Proportionate operating models remain the decision.
+
 ## Context
 
 The playbook already establishes an AI-ready harness, example mapping, small-change discipline, independent evidence, risk-based autonomy and continuity. The Speaking Coach handoff design adds a need for persistent work ownership, multi-release scope, dependency tracking, resumable agent actions and recoverable project state. The current playbook repository's stale v1.1 publication pointers also illustrate the cost of duplicate or unreconciled state.
