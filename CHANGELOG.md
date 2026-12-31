@@ -11,6 +11,7 @@ Source changes merged after the v1.3 release. Not published; a release requires 
 - Template N gains a "Lessons promoted since last review" table.
 - Section 9's maintenance text replaces a stale reference to adoption stages with the Scale it add-on 4a.
 - Section 9 adds refactoring recommendations to the monthly review: at most three candidates chosen by evidence of pain, each becoming its own planned change, with characterization tests first where tests are missing. Template N gains a "Refactoring candidates" table.
+- Section 12 adds the failure mode "Refactor bundled with a behavior change", with its fix.
 - Template I (Definition of Done) adds two refactoring checks: stay within the slice and change no behavior, and keep refactor commits separate from behavior changes (separate commits in the same PR is fine), with larger or preparatory restructuring in its own planned PR.
 
 ## [1.3] - 2026-12-30

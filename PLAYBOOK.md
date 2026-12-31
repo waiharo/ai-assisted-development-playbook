@@ -585,6 +585,7 @@ For tiny prototypes, compress the steps. For high-risk systems, complete additio
 | Multiple versions labeled “current” | Agent edits obsolete artifacts | Canonical source plus history/archive |
 | Agent invents tests after copying implementation | Tests may validate the wrong intention | Human-approved behavior and independent assertions |
 | Tests weakened to get green | Breaks the contract | Protect critical tests and require review |
+| Refactor bundled with a behavior change | A real behavior change hides among tidy-up edits; harder to review and revert | Separate commits (same PR is fine); larger or preparatory restructuring in its own planned PR |
 | All tests are slow end-to-end tests | Brittle and costly iteration | Balanced unit, contract, integration, acceptance checks |
 | Agent claims “done” without evidence | Failures are hidden | CI result, execution IDs and explicit limitations |
 | Autonomous production writes | High blast radius | Least privilege, staging, backups, human approval |
