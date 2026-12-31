@@ -22,8 +22,8 @@ class PlaybookTests(unittest.TestCase):
 
     def test_version_regression_is_caught(self):
         content = (ROOT/'PLAYBOOK.md').read_text(encoding='utf-8')
-        altered = content.replace('**Version:** 1.3', '**Version:** 1.2', 1)
-        self.assertTrue(any('not v1.3' in x for x in validator.validate(altered)))
+        altered = content.replace('**Version:** 1.4', '**Version:** 1.3', 1)
+        self.assertTrue(any('not v1.4' in x for x in validator.validate(altered)))
 
     def test_missing_new_template_is_caught(self):
         content = (ROOT/'PLAYBOOK.md').read_text(encoding='utf-8')
@@ -80,7 +80,8 @@ class PlaybookTests(unittest.TestCase):
 
 
 def make_v13() -> str:
-    """A minimal synthetic v1.3 document that satisfies the v1.3 contract.
+    """A minimal synthetic document, labelled with the current edition (v1.4),
+    that satisfies the v1.3 structural contract.
 
     It is not the playbook: it holds only the structure the validator checks,
     padded to pass the length check. Negative tests remove one piece at a time.
@@ -94,7 +95,7 @@ def make_v13() -> str:
     sec[8] = '## 8. Agent autonomy, permissions, and safe release'
     sec[15] = '## 15. Final operating standard'
     sec[5] = '## 5. The development workflow: 9 phases with quality gates'
-    out = ['# AI-Assisted Software Development\n', '**Version:** 1.3\n', pad,
+    out = ['# AI-Assisted Software Development\n', '**Version:** 1.4\n', pad,
            '# Part I — The operating framework\n',
            sec[1], '| **Coordinate** | Which work is ready? | Tracker |',
            '### Non-negotiables', pad,
@@ -144,8 +145,8 @@ class V13ContractTests(unittest.TestCase):
         self.assertEqual([], self.errors(make_v13()))
 
     def test_unknown_edition_is_caught(self):
-        altered = make_v13().replace('**Version:** 1.3', '**Version:** 1.4', 1)
-        self.assertTrue(any('not v1.3' in x for x in self.errors(altered)))
+        altered = make_v13().replace('**Version:** 1.4', '**Version:** 1.5', 1)
+        self.assertTrue(any('not v1.4' in x for x in self.errors(altered)))
 
     def test_missing_stay_here_column_is_caught(self):
         altered = make_v13().replace('| Stay here if |', '| Notes |', 1)

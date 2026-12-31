@@ -2,9 +2,9 @@
 
 ## A practical operating playbook for reliable, scalable projects
 
-**Version:** 1.3
+**Version:** 1.4
 
-**Updated:** December 30, 2026
+**Updated:** December 31, 2026
 
 **Licence:** © 2026 Kamau Waiharo. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); reuse and adapt with credit.
 
@@ -26,7 +26,7 @@
 
 The following are *recommended practices*, not mandatory bureaucracy. Scale the process to the risk and complexity of the task.
 
-**What changed in v1.3.** A simpler core. Guidance for parallel work and tracked projects moves to Appendix A, templates to Appendix B and a worked design case to Appendix C. The four operating models get plain names: Try it, Keep it, Grow it and Scale it. They absorb the former six-stage roadmap. A Non-negotiables box states the repeated rules once. No rule is removed; see the version history.
+**What changed in v1.4.** The playbook is now licensed under CC BY 4.0, and its prose is plainer. Section 5 says what test-first means here, and Section 8 says to keep rollback possible until a new version is proven. The Non-negotiables box merges the three rules about false sources of permission into one, so it has four rules. Section 9 adds an index of promoted lessons and evidence-based refactoring candidates to the monthly review, and Template N records both. Template I gains two refactoring checks, Section 12 adds the failure mode of a refactor bundled with a behavior change, and Appendix C becomes a generic tracked product handoff. No rule is removed; see the version history.
 
 ## Guide at a glance
 
@@ -688,7 +688,8 @@ A project is genuinely AI-ready when a new agent can **orient**, **resume or sel
 | 1.0 | November 2026 | Initial operating framework, repo map, nine-phase workflow, templates A to J |
 | 1.1 | December 1, 2026 | Integrated GitLab-style harness, CI gates, characterization/golden tests, review, maturity, learning and maintenance; templates K to N |
 | 1.2 | December 19, 2026 | Adds coordination, four operating models, six-stage development roadmap, ownership, session recovery, review/closure policy and workflow acceptance; templates O to R |
-| **1.3** | **December 30, 2026** | Simplified core: Non-negotiables; plain-language operating models (Try it, Keep it, Grow it, Scale it) absorbing the six-stage roadmap as Scale it add-ons 4a to 4c; coordination detail in Appendix A, templates in Appendix B, Speaking Coach in Appendix C. No rule removed ([ADR 0004](docs/decisions/0004-plain-language-operating-models.md)) |
+| 1.3 | December 30, 2026 | Simplified core: Non-negotiables; plain-language operating models (Try it, Keep it, Grow it, Scale it) absorbing the six-stage roadmap as Scale it add-ons 4a to 4c; coordination detail in Appendix A, templates in Appendix B, Speaking Coach in Appendix C. No rule removed ([ADR 0004](docs/decisions/0004-plain-language-operating-models.md)) |
+| **1.4** | **December 31, 2026** | CC BY 4.0 licence; plainer punctuation; test-first and rollback clarified in Sections 5 and 8; Non-negotiables merged to four rules; lessons index and refactoring candidates in Section 9 and Template N; refactoring checks in Template I; a new failure mode in Section 12; generic worked example in Appendix C. No rule removed |
 
 ---
 
