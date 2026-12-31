@@ -6,6 +6,8 @@ This file records approved **document editions**, not every repository maintenan
 
 Source changes merged after the v1.3 release. Not published; a release requires separate owner approval. Proposed classification: minor (expanded Template N).
 
+- Sources and attribution: the two interview transcripts are replaced by plain attribution to Dave Farley's talks and interviews and an EXACT Coding interview; the private project references are replaced by a note that the worked examples are illustrative composites.
+- Appendix C's worked example becomes a generic tracked product handoff (a planned learning app), keeping the same decisions and evidence levels. The validator and its test require the new heading.
 - Section 5 clarifies what test-first means here: acceptance tests from approved examples at the level of observable behavior, scaled to risk; interfaces shaped around real callers and tested through public boundaries, without indirection added only for testability.
 - Section 8's release sequence adds that rollback must stay possible: keep the previous version deployable, and its data compatible, until the new one is proven.
 - Section 9's maintenance cadence extends the after-incident check to hard-to-find bugs.

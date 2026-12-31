@@ -77,7 +77,7 @@ V13_CORE = ['## 1. The one-page model', '## 7. Verification strategy',
 V13_APPENDIX = {'A': ['### Issue lifecycle and task selection',
                       '### Tracker outage and reconciliation',
                       '### Development workflow acceptance scenarios'],
-                'C': ['### Worked example: Impromptu Speaking Coach handoff']}
+                'C': ['### Worked example: tracked product handoff']}
 V13_ANYWHERE = ['### Sources and attribution', '### Version history']
 
 
