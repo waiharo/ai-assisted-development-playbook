@@ -288,7 +288,7 @@ Prefer a **vertical slice**, which is one coherent user-visible behavior with it
 | New feature, integration, external API | Example map, accepted scenarios, incremental tests |
 | Payments, personal data, permissions, migration, production scheduling | Full risk review, explicit acceptance, staging tests, independent approval |
 
-## 6. Example mapping → executable specifications
+## 6. Turning example maps into executable specifications
 
 An example map has four elements: **story**, **rules**, **examples**, and **questions**. The aim is to clarify the domain, not produce a long prose specification.
 
@@ -724,11 +724,11 @@ This mapping is the default for Grow it (model 3); Try it and Keep it can use a 
 | Multi-release product | Product roadmap, development operating model/roadmap, live milestones and dependencies, Project views, CI policies | An issue for every tiny edit or duplicated product requirements |
 | Mature integration or team | Runbooks for issue reconciliation, review/release controls, tested workflow automation | Automation credentials or schedulers before there is a demonstrated need |
 
-In a hybrid repository, add `ROADMAP.md`, an optional `DEVELOPMENT-ROADMAP.md`, an operating-model document (for example `docs/development-operating-model.md`), and issue templates where they improve consistency. Keep the root instructions concise and link to them. Optional machine-readable seeds may initialize trackers once; validate IDs, relationships and scope before authorized provisioning, make retries safe, and retire the seed for live changes. Use the actual issue numbers and links returned by the tracker.
+In a hybrid repository, add `ROADMAP.md`, an optional `DEVELOPMENT-ROADMAP.md`, an operating-model document such as `docs/development-operating-model.md`, and issue templates where they improve consistency. Keep the root instructions concise and link to them. Optional machine-readable seeds may initialize trackers once; validate IDs, relationships and scope before authorized provisioning, make retries safe, and retire the seed for live changes. Use the actual issue numbers and links returned by the tracker.
 
 ### Issue lifecycle and task selection
 
-For Keep it, Grow it and Scale it (models 2–4), track work at a useful level of outcome, preferably a vertical slice. Group related work into a milestone or parent issue when justified. A task should link the approved outcome, acceptance cases, priority, dependencies, owner, review and verification requirements. A Project can render several views of the same items. Other platforms or a small versioned task list can use equivalent states.
+For Keep it, Grow it and Scale it (models 2 to 4), track work at a useful level of outcome, preferably a vertical slice. Group related work into a milestone or parent issue when justified. A task should link the approved outcome, acceptance cases, priority, dependencies, owner, review and verification requirements. A Project can render several views of the same items. Other platforms or a small versioned task list can use equivalent states.
 
 | State | Entry or exit rule |
 | --- | --- |
@@ -759,7 +759,7 @@ Examples include resuming an owned PR, excluding a conflicting claim, promoting 
 
 ### Coordination readiness detail
 
-These five questions expand the Coordination row of the readiness scorecard in Section 13. For projects at Keep it, Grow it or Scale it (models 2–4), assess coordination separately from the 20-point score and the four maturity dimensions, with 0 (absent), 1 (partial), or 2 (demonstrated) for each question below. Treat gaps as improvement candidates rather than a permission grant or formal certification.
+These five questions expand the Coordination row of the readiness scorecard in Section 13. For projects at Keep it, Grow it or Scale it (models 2 to 4), assess coordination separately from the 20-point score and the four maturity dimensions. Score each question below 0 for absent, 1 for partial or 2 for demonstrated. Treat gaps as improvement candidates rather than a permission grant or formal certification.
 
 - Can a fresh session find the authoritative work record, resume its own task and avoid a competing claim?
 - Are priorities, verified readiness, blockers and reopened dependencies reconciled with actual work?
@@ -775,19 +775,19 @@ Before sustained automation or parallel agents, demonstrate relevant recovery an
 
 The templates below are starter material. Adapt file names, actual commands, permissions and environment details before use.
 
-Start with the **starter set**: A (README), B (AGENTS.md), C (STATUS), D (feature brief), E (acceptance scenario), H (PR summary), I (Definition of Done) and J (agent prompts 1–4). Add the others when their trigger occurs:
+Start with the **starter set**: A (README), B (AGENTS.md), C (STATUS), D (feature brief), E (acceptance scenario), H (PR summary), I (Definition of Done) and J (agent prompts 1 to 4). Add the others when their trigger occurs:
 
 | Template | Add when |
 | --- | --- |
-| F — ADR | The first material design decision |
-| G — Runbook | Before production, or after an incident |
-| K — Adversarial review brief | The first medium- or high-risk change |
-| L — Session learning log | Lessons start repeating |
-| M — CI gate checklist | CI is set up |
-| N — Maintenance review | The project has real users |
-| O, P — Operating model and work-management setup | Keep it or above with a tracker |
-| Q — Checkpoint and recovery | Checkpoint: every project; recovery journal: projects with a live tracker |
-| R — Workflow rehearsal | Grow it or Scale it, before adding parallel work |
+| F: ADR | The first material design decision |
+| G: Runbook | Before production, or after an incident |
+| K: Adversarial review brief | The first medium- or high-risk change |
+| L: Session learning log | Lessons start repeating |
+| M: CI gate checklist | CI is set up |
+| N: Maintenance review | The project has real users |
+| O and P: Operating model and work-management setup | Keep it or above with a tracker |
+| Q: Checkpoint and recovery | Checkpoint: every project; recovery journal: projects with a live tracker |
+| R: Workflow rehearsal | Grow it or Scale it, before adding parallel work |
 
 ## Template A — README.md
 
@@ -807,12 +807,12 @@ See [STATUS.md](STATUS.md) and the linked work record if a tracker is used. Curr
 4. Run checks: [real validation/test command]
 
 ## Repository map
-- AGENTS.md — coding-agent operating rules
-- docs/ — product context, architecture and decisions
-- specs/ — expected user-visible behavior
-- src/ — canonical implementation
-- tests/ — verification and fixtures
-- operations/ — deployment, recovery and handoffs
+- AGENTS.md: coding-agent operating rules
+- docs/: product context, architecture and decisions
+- specs/: expected user-visible behavior
+- src/: canonical implementation
+- tests/: verification and fixtures
+- operations/: deployment, recovery and handoffs
 
 ## Before changing code
 Read AGENTS.md, STATUS.md, the relevant spec, and related tests.
@@ -828,7 +828,7 @@ Implement small, reviewable changes that satisfy approved requirements.
 Optimize for verified, maintainable behavior, not generated code volume.
 
 ## Read first
-README.md → STATUS.md → relevant specs, contracts and tests → only the source files the task needs.
+README.md, then STATUS.md, then the relevant specs, contracts and tests, then only the source files the task needs.
 
 ## Source of truth
 - Code: src/ · Approved behavior: specs/ and protected acceptance tests · Business rules: config/
@@ -839,7 +839,7 @@ If artifacts conflict, report the conflict; do not silently choose.
 ## Required workflow
 1. Inspect the repository and remote, local edits, task claim, branch, existing PR and current evidence. Resume actionable owned work first; otherwise select eligible approved Ready work.
 2. Restate outcome, scope, risks and acceptance cases; propose a small plan before broad edits.
-3. Add or identify a test that detects the intended behavior; work red -> green -> refactor in small increments.
+3. Add or identify a test that detects the intended behavior; work in small red, green, refactor increments.
 4. Run focused checks, then the agreed regression suite; inspect unintended changes and report test evidence.
 5. Ask an independent reviewer to challenge relevant changes against the approved spec.
 6. Update the issue/PR or local checkpoint at material state changes; reconcile blockers and dependent readiness.
@@ -869,7 +869,7 @@ Acceptance criteria satisfied and relevant tests pass; no unresolved critical fa
 ## Template C — STATUS.md / current handoff
 
 ```markdown
-# Project status — [date, timezone]
+# Project status: [date, timezone]
 
 For repository-only tracking, use the sections below as the authoritative checkpoint. For a live tracker, keep stable links to the Project, issue/PR, current release gate and merge policy here; record detailed progress and next action on the linked record (Template Q). Avoid duplicating live backlog/status.
 
@@ -877,16 +877,16 @@ For repository-only tracking, use the sections below as the authoritative checkp
 [Current objective and relevant issue/PR]
 
 ## Verified completed work
-- [Change] — [commit/PR] — [test or execution evidence]
+- [Change], [commit or PR], [test or execution evidence]
 
 ## Current state
 - Canonical source: [path]
 - Environment / branch: [details]
 - Last verified test: [command, result, date]
-- Last harness review: [date, link] — next due: [date]
+- Last harness review: [date, link]. Next due: [date]
 
 ## Blockers and known gaps
-- [Problem] — [impact] — [owner / next action]
+- [Problem], [impact], [owner and next action]
 
 ## Next three actions
 1. [Action with success condition]
@@ -1031,8 +1031,8 @@ Date: [date]
 - [ ] [Scenario 2]
 
 ## Verification evidence
-- [PR head commit, environment and test command] — [pass/fail/blocked/unrun and CI link]
-- [Staging/fixture execution] — [observed result]
+- [PR head commit, environment and test command]: [pass, fail, blocked or unrun, with the CI link]
+- [Staging or fixture execution]: [observed result]
 - [Independent review findings, resolution and reviewer/method]
 - [Separate live gates, if any; do not close them prematurely]
 
@@ -1120,9 +1120,9 @@ Date: [date]
 ## Template L — Session learning log (local / ignored)
 
 ```markdown
-# Agent session learnings — local, not authoritative
+# Agent session learnings, local and not authoritative
 
-## [Date] — [short problem]
+## [Date]: [short problem]
 - Situation and task: [...] 
 - Symptom and evidence: [...] 
 - Cause or uncertainty: [...] 
@@ -1151,7 +1151,7 @@ Date: [date]
 ## Template N — Repository maintenance and harness review
 
 ```markdown
-# Monthly repository / harness review — [date]
+# Monthly repository and harness review: [date]
 
 Filed at: [location named in AGENTS.md Maintenance] · Reviewer: [name] · Previous review: [link]
 
@@ -1182,7 +1182,7 @@ Filed at: [location named in AGENTS.md Maintenance] · Reviewer: [name] · Previ
 
 ## Approval
 No automatic deletion, test weakening, deployment, or merge. Record approved PRs.
-Next review due: [date] — update STATUS.md.
+Next review due: [date]. Update STATUS.md.
 ```
 
 
@@ -1244,14 +1244,14 @@ One authoritative backlog and one Project if the selected model needs it.
 - Future candidate: [proposed scope and decision trigger; keep uncommitted]
 
 ## Status and views
-Backlog → Ready → In progress → In review → Verification → Done
+Statuses in order: Backlog, Ready, In progress, In review, Verification, Done.
 Blockers are separate. Reopen returns to triage. Done requires completed evidence.
 Suggested Grow it (model 3) views of the same records, enabled only as useful:
-- Product roadmap — milestones and future direction
-- Release backlog — current committed children and priority
-- Development board — workflow status
-- Blocked work — unresolved prerequisites and external waits
-- Release readiness — verification gates and decision evidence
+- Product roadmap: milestones and future direction
+- Release backlog: current committed children and priority
+- Development board: workflow status
+- Blocked work: unresolved prerequisites and external waits
+- Release readiness: verification gates and decision evidence
 
 ## Setup and tests
 [Define actual fields, labels, milestone mappings, authorized visibility and links.]
@@ -1273,7 +1273,7 @@ release and scope change decisions, automation review trigger.]
 ## Template Q — Session checkpoint and remote recovery
 
 ```markdown
-# Work checkpoint — [issue/PR URL or local task ID, date]
+# Work checkpoint: [issue or PR URL or local task ID, date]
 
 - Operator / claim and working branch: [...]
 - Latest remote status, base/head and verified commit: [...]
@@ -1339,7 +1339,7 @@ This illustrative design case describes a planned learning app handed from a pla
 | Separate product and development planning | Product build slices and release milestones on the product roadmap; Grow it adopted now, with the Scale it add-ons deferred until evidence justifies them |
 | One work record | One child issue per first-release slice, with prerequisites, in one tracker with roadmap, backlog, board, blocked-work and release views; the initial issue seed is used only to set up the tracker |
 | Agent continuity | Resume the owned issue or PR before taking the next Ready item; keep issue and PR checkpoints and reconcile an offline journal |
-| Evidence at distinct levels | Product acceptance scenarios, separate tracker-setup checks and workflow rehearsals (W01–W10); a verified release requires real integration behavior and an owner decision |
+| Evidence at distinct levels | Product acceptance scenarios, separate tracker-setup checks and workflow rehearsals (W01 to W10); a verified release requires real integration behavior and an owner decision |
 | Portability and safety | Domain contracts separate from provider adapters; private user history excluded from development bundles; runtime artifacts built from shared source |
 
-Checking a handoff like this offline, against its reference, fixtures and design inventory, shows the plan is consistent, not that delivery works: tracker setup, implementation, real agent continuity and integration outcomes still have to be demonstrated. Use it as a design pattern to trial, with no inference of proven delivery performance. It complements the vacancy-monitoring example in Section 6.
+Checking a handoff like this offline, against its reference, fixtures and design inventory, shows the plan is consistent, not that delivery works. Tracker setup, implementation, real agent continuity and integration outcomes still have to be demonstrated. Use it as a design pattern to trial, with no inference of proven delivery performance. It complements the vacancy-monitoring example in Section 6.
