@@ -12,6 +12,7 @@ The current goal is to publish and maintain one reviewed, practical playbook. Us
 - [x] Choose licences: CC BY 4.0 for documentation, MIT for code ([ADR 0002](decisions/0002-license-pending.md)).
 - [ ] Make the repository public and turn on branch protection and secret scanning (owner).
 - [x] Publish [v1.3 GitHub Release](https://github.com/waiharo/ai-assisted-development-playbook/releases/tag/v1.3) on December 30, 2026 (Africa/Nairobi), with all three approved assets verified by downloaded SHA-256 hashes and v1.1 and v1.2 preserved.
+- [x] Publish [v1.4 GitHub Release](https://github.com/waiharo/ai-assisted-development-playbook/releases/tag/v1.4) on December 31, 2026 (Africa/Nairobi), with all three approved assets verified by downloaded SHA-256 hashes and v1.1 to v1.3 preserved.
 
 ## v1.2 delivered scope
 
@@ -21,9 +22,9 @@ The approved v1.2 edition adds the integrated development operating model while 
 
 The approved v1.3 edition simplifies the core without removing rules: plain-language operating models that absorb the six-stage roadmap, a Non-negotiables box, and coordination detail, templates and the Speaking Coach case moved to Appendices A–C. Scope and decisions: [simplification plan](plans/simplification-proposal.md) and [ADR 0004](decisions/0004-plain-language-operating-models.md). Publication followed separate owner approval; see the [release evidence](release-notes/v1.3.md) for verified publication.
 
-## v1.4 source scope (not yet published)
+## v1.4 delivered scope
 
-The v1.4 source edition adds the CC BY 4.0 licence, a plainer punctuation style, clearer test-first and rollback guidance, four merged Non-negotiables, a lessons index and evidence-based refactoring candidates in the monthly review, refactoring checks in the Definition of Done and a generic worked example in Appendix C. No rule is removed. Draft notes: [v1.4 release notes](release-notes/v1.4.md). Publication needs separate owner approval.
+The approved v1.4 edition adds the CC BY 4.0 licence, a plainer punctuation style, clearer test-first and rollback guidance, four merged Non-negotiables, a lessons index and evidence-based refactoring candidates in the monthly review, refactoring checks in the Definition of Done and a generic worked example in Appendix C. No rule is removed. Publication followed separate owner approval; see the [release evidence](release-notes/v1.4.md) for verified publication.
 
 ## Candidate improvements
 
