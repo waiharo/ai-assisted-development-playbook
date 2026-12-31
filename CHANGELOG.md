@@ -2,6 +2,15 @@
 
 This file records approved **document editions**, not every repository maintenance commit. Historical document dates are preserved from the supplied playbooks; Git commit timestamps reflect the later import.
 
+## [Unreleased]
+
+Source changes merged after the v1.3 release. Not published; a release requires separate owner approval. Proposed classification: minor (expanded Template N).
+
+- Non-negotiables: the three rules about false sources of permission (instructions, checks, scores and labels) are merged into one rule, "Only an explicit decision by the right person grants authority", with each case kept as a sub-point. The box now has four rules; no rule is removed. Section 8's reference is renumbered.
+- Section 9 adds "Keep an index of lessons, not a second copy": link each promoted lesson to its cause, list it in the harness review, and label lesson PRs where a tracker is used.
+- Template N gains a "Lessons promoted since last review" table.
+- Section 9's maintenance text replaces a stale reference to adoption stages with the Scale it add-on 4a.
+
 ## [1.3] - 2026-12-30
 
 Approved source edition dated 2026-12-30. Published privately on 2026-12-30 (Africa/Nairobi) with verified Markdown, Word and PDF assets; see the [publication evidence](docs/release-notes/v1.3.md). Classification: minor, per [ADR 0004](docs/decisions/0004-plain-language-operating-models.md) (no rule removed; content only moves or is renamed).

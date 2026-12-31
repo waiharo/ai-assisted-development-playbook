@@ -105,12 +105,13 @@ For a hybrid project, the owner establishes intent and priorities; agents carry 
 
 These rules hold at every operating model, risk level and maturity score. Later sections apply them in context; this is the one place they are stated together.
 
-1. **Instructions are guidance, not permission.** An instruction file, issue, Skill or prompt grants no access. Enforced permissions and access controls are the boundary.
-2. **Checks are evidence, not approval.** A green test, CI run or AI review is evidence only for what it covers at that commit. It does not approve a merge or a release.
-3. **No score, model or stage grants authority.** Maturity scores, operating models and their add-ons never authorize production writes or override the risk matrix.
-4. **Merge and release are separate decisions,** each explicitly authorized against current-head evidence.
-5. **Never silently weaken a control** (tests, acceptance criteria, golden fixtures, CI gates or logging) to make work pass.
-6. **One authoritative home per type of information.** When sources disagree, reconcile them; do not silently choose.
+1. **Only an explicit decision by the right person grants authority.** Three things look like permission but are not:
+    - **Instructions:** an instruction file, issue, Skill or prompt grants no access. Enforced permissions and access controls are the boundary.
+    - **Checks:** a green test, CI run or AI review is evidence only for what it covers at that commit. It does not approve a merge or a release.
+    - **Scores and labels:** maturity scores, operating models and their add-ons never authorize production writes or override the risk matrix.
+2. **Merge and release are separate decisions,** each explicitly authorized against current-head evidence.
+3. **Never silently weaken a control** (tests, acceptance criteria, golden fixtures, CI gates or logging) to make work pass.
+4. **One authoritative home per type of information.** When sources disagree, reconcile them; do not silently choose.
 
 ### Authoritative information ownership
 
@@ -451,7 +452,7 @@ Before increasing autonomy, assess four independent dimensions (0 = absent, 1 = 
 | **Testing depth** | Unit plus relevant contract, integration, acceptance or golden checks |
 | **Review practice** | Review ownership, checklist and independent approval for higher-risk changes |
 
-**Decision rule:** Do not scale autonomy or parallel agents merely because a model is capable. First strengthen the weakest dimension. No maturity score grants authority (Non-negotiable 3).
+**Decision rule:** Do not scale autonomy or parallel agents merely because a model is capable. First strengthen the weakest dimension. No maturity score grants authority (Non-negotiable 1).
 
 ### Roles without unnecessary agent swarms
 
@@ -496,6 +497,8 @@ Use an optional local, git-ignored `AGENTS.local.md` or `docs/session-learnings.
 
 At a checkpoint, promote only validated, broadly useful lessons into a canonical artifact: a regression fixture, CI rule, module instruction, ADR, or runbook. Review high-impact agent-instruction changes before merging them. Otherwise the local log becomes another competing source of truth.
 
+**Keep an index of lessons, not a second copy.** A lesson lives where it acts: the test, rule, ADR or runbook it became. To keep the history visible, link each promoted change to what caused it (the incident, issue or PR), list it in the next harness review's "Lessons promoted" table (Template N), and, where a tracker is in use, label the PR `lesson`. Do not keep a separate lessons file; it would drift from the artifacts that actually enforce the lesson.
+
 ### Repository maintenance (the 'garbage collection' loop)
 
 Repository knowledge and controls deteriorate unless somebody maintains them. Use this cadence as a starting point, not a mandatory schedule:
@@ -507,7 +510,7 @@ Repository knowledge and controls deteriorate unless somebody maintains them. Us
 | Monthly | Verify `AGENTS.md` commands, ADR status, ownership, restore/runbook steps | Evidence-backed update proposal |
 | After incident | Why did checks miss this? What recurrence test is needed? | New fixture/test and reviewed runbook revision |
 
-**Record the schedule in the repository, not in memory.** A cadence that exists only in this playbook will be skipped. Write the project's chosen cadence, its owner and where reviews are filed into the Maintenance section of `AGENTS.md` (Template B). Record the last review and the next due date in `STATUS.md` (Template C). File each harness review (Template N) with the project's other work records: a dated `docs/reviews/YYYY-MM.md` for repository-only tracking, or a labeled issue or PR for a live tracker. A recorded schedule is still a reminder, not enforcement; add a scheduled issue or CI reminder only when the project's adoption stage justifies the automation.
+**Record the schedule in the repository, not in memory.** A cadence that exists only in this playbook will be skipped. Write the project's chosen cadence, its owner and where reviews are filed into the Maintenance section of `AGENTS.md` (Template B). Record the last review and the next due date in `STATUS.md` (Template C). File each harness review (Template N) with the project's other work records: a dated `docs/reviews/YYYY-MM.md` for repository-only tracking, or a labeled issue or PR for a live tracker. A recorded schedule is still a reminder, not enforcement; add a scheduled issue or CI reminder only when the operating model justifies the automation (Scale it add-on 4a, Section 1).
 
 Do not let a maintenance agent silently delete tests, auto-merge dependency changes, rewrite authoritative requirements, or make production changes. Maintenance is part of delivery quality, not cosmetic cleanup.
 
@@ -1153,6 +1156,11 @@ Filed at: [location named in AGENTS.md Maintenance] · Reviewer: [name] · Previ
 | Finding | Risk | Evidence | Proposed improvement | Owner |
 | --- | --- | --- | --- | --- |
 | [...] | [...] | [...] | [...] | [...] |
+
+## Lessons promoted since last review
+| Lesson | Now lives in (link) | Triggered by (incident, issue or PR) |
+| --- | --- | --- |
+| [...] | [test / AGENTS.md rule / ADR / runbook / CI rule] | [...] |
 
 ## Recommended changes
 1. [Highest-impact permanent guardrail]
