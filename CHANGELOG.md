@@ -4,7 +4,9 @@ This file records approved **document editions**, not every repository maintenan
 
 ## [Unreleased]
 
-Source changes merged after the v1.3 release. Not published; a release requires separate owner approval. Proposed classification: minor (expanded Template N).
+Source changes merged after the v1.3 release, forming the v1.4 source edition (December 31, 2026). Not published; a release requires separate owner approval. Proposed classification: minor (expanded sections and Templates I and N; no rule removed). Draft notes: [v1.4 release notes](docs/release-notes/v1.4.md).
+
+- The edition label becomes v1.4, dated December 31, 2026, with a "What changed in v1.4" summary and a version history row. The validator now accepts only the v1.4 label; the structural checks are unchanged.
 
 - Punctuation pass (unslop option A), with no rule changes: prose em dashes, en-dash ranges, prose arrows, curly quotes, mid-sentence colons and asides in parentheses rewritten as plain sentences; prose bold labels end in a period. Section 6 is retitled "Turning example maps into executable specifications". Validator-checked headings and rows, diagrams, glossary entries and template field labels are unchanged.
 - Licensing: the playbook and documentation are licensed under CC BY 4.0 and the scripts and tests under the MIT License (© 2026 Kamau Waiharo), per ADR 0002. The playbook front matter states the licence.

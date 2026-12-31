@@ -11,10 +11,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BOOK = ROOT / 'PLAYBOOK.md'
-# v1.3 (ADR 0004, docs/plans/simplification-proposal.md). The transitional v1.2
-# contract was retired when the v1.3 content landed; v1.2 remains in Git history
-# and in its tagged release.
-EDITIONS = ('1.3',)
+# The structural contract is the v1.3 contract (ADR 0004,
+# docs/plans/simplification-proposal.md); v1.4 keeps that structure unchanged.
+# Only the current edition label is accepted, so a stale label fails. Earlier
+# editions remain in Git history and in their tagged releases.
+EDITIONS = ('1.4',)
 TEMPLATES = list('ABCDEFGHIJKLMNOPQR')
 
 
