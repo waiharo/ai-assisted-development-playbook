@@ -6,6 +6,7 @@ This file records approved **document editions**, not every repository maintenan
 
 Source changes merged after the v1.3 release. Not published; a release requires separate owner approval. Proposed classification: minor (expanded Template N).
 
+- Punctuation pass (unslop option A), with no rule changes: prose em dashes, en-dash ranges, prose arrows, curly quotes, mid-sentence colons and asides in parentheses rewritten as plain sentences; prose bold labels end in a period. Section 6 is retitled "Turning example maps into executable specifications". Validator-checked headings and rows, diagrams, glossary entries and template field labels are unchanged.
 - Licensing: the playbook and documentation are licensed under CC BY 4.0 and the scripts and tests under the MIT License (© 2026 Kamau Waiharo), per ADR 0002. The playbook front matter states the licence.
 - Sources and attribution: the two interview transcripts are replaced by plain attribution to Dave Farley's talks and interviews and an EXACT Coding interview; the private project references are replaced by a note that the worked examples are illustrative composites.
 - Appendix C's worked example becomes a generic tracked product handoff (a planned learning app), keeping the same decisions and evidence levels. The validator and its test require the new heading.
