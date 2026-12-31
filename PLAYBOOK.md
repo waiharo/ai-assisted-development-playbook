@@ -512,6 +512,8 @@ Repository knowledge and controls deteriorate unless somebody maintains them. Us
 
 **Record the schedule in the repository, not in memory.** A cadence that exists only in this playbook will be skipped. Write the project's chosen cadence, its owner and where reviews are filed into the Maintenance section of `AGENTS.md` (Template B). Record the last review and the next due date in `STATUS.md` (Template C). File each harness review (Template N) with the project's other work records: a dated `docs/reviews/YYYY-MM.md` for repository-only tracking, or a labeled issue or PR for a live tracker. A recorded schedule is still a reminder, not enforcement; add a scheduled issue or CI reminder only when the operating model justifies the automation (Scale it add-on 4a, Section 1).
 
+**Refactoring recommendations.** At the monthly review, name at most three refactoring candidates, chosen by evidence of pain (code that changes often, keeps breaking, slows reviews, or has flaky or slow tests), not by appearance. Each accepted candidate becomes its own planned change with no behavior change; where tests are missing, the first step is characterization tests (Section 7). Static-analysis reports may inform the choice; they do not decide it.
+
 Do not let a maintenance agent silently delete tests, auto-merge dependency changes, rewrite authoritative requirements, or make production changes. Maintenance is part of delivery quality, not cosmetic cleanup.
 
 
@@ -1163,6 +1165,11 @@ Filed at: [location named in AGENTS.md Maintenance] · Reviewer: [name] · Previ
 | Lesson | Now lives in (link) | Triggered by (incident, issue or PR) |
 | --- | --- | --- |
 | [...] | [test / AGENTS.md rule / ADR / runbook / CI rule] | [...] |
+
+## Refactoring candidates (at most three)
+| Area | Evidence of pain | Proposed refactor | Tests in place? | Risk | Owner |
+| --- | --- | --- | --- | --- | --- |
+| [file or module] | [changes often / repeated bugs or incidents / long reviews / flaky or slow tests] | [...] | [yes / no: add characterization tests first] | [...] | [...] |
 
 ## Recommended changes
 1. [Highest-impact permanent guardrail]
