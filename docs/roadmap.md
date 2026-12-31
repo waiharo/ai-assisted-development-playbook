@@ -21,6 +21,10 @@ The approved v1.2 edition adds the integrated development operating model while 
 
 The approved v1.3 edition simplifies the core without removing rules: plain-language operating models that absorb the six-stage roadmap, a Non-negotiables box, and coordination detail, templates and the Speaking Coach case moved to Appendices A–C. Scope and decisions: [simplification plan](plans/simplification-proposal.md) and [ADR 0004](decisions/0004-plain-language-operating-models.md). Publication followed separate owner approval; see the [release evidence](release-notes/v1.3.md) for verified publication.
 
+## v1.4 source scope (not yet published)
+
+The v1.4 source edition adds the CC BY 4.0 licence, a plainer punctuation style, clearer test-first and rollback guidance, four merged Non-negotiables, a lessons index and evidence-based refactoring candidates in the monthly review, refactoring checks in the Definition of Done and a generic worked example in Appendix C. No rule is removed. Draft notes: [v1.4 release notes](release-notes/v1.4.md). Publication needs separate owner approval.
+
 ## Candidate improvements
 
 - Extract Templates A–R as independently usable files **only if their contents remain linked to the master**.
