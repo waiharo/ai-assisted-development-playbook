@@ -6,6 +6,9 @@ This file records approved **document editions**, not every repository maintenan
 
 Source changes merged after the v1.3 release. Not published; a release requires separate owner approval. Proposed classification: minor (expanded Template N).
 
+- Section 5 clarifies what test-first means here: acceptance tests from approved examples at the level of observable behavior, scaled to risk; interfaces shaped around real callers and tested through public boundaries, without indirection added only for testability.
+- Section 8's release sequence adds that rollback must stay possible: keep the previous version deployable, and its data compatible, until the new one is proven.
+- Section 9's maintenance cadence extends the after-incident check to hard-to-find bugs.
 - Non-negotiables: the three rules about false sources of permission (instructions, checks, scores and labels) are merged into one rule, "Only an explicit decision by the right person grants authority", with each case kept as a sub-point. The box now has four rules; no rule is removed. Section 8's reference is renumbered.
 - Section 9 adds "Keep an index of lessons, not a second copy": link each promoted lesson to its cause, list it in the harness review, and label lesson PRs where a tracker is used.
 - Template N gains a "Lessons promoted since last review" table.

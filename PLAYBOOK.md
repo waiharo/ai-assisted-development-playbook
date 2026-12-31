@@ -273,7 +273,7 @@ At each session start, resume actionable owned work or an existing PR first. If 
 
 Prefer a **vertical slice**: one coherent user-visible behavior with its implementation and verification. Do not split work into purely technical chunks that cannot be tested meaningfully. Work within a branch, inspect unexpected diffs, and commit at verified checkpoints.
 
-**Red → Green → Refactor:** First demonstrate a test can detect the missing or broken behavior. Then implement the minimum functionality; finally simplify the design without changing behavior. For exploratory prototypes, discovery can precede formal tests, but important learned behavior should become testable before release.
+**Red → Green → Refactor:** First demonstrate a test can detect the missing or broken behavior. Then implement the minimum functionality; finally simplify the design without changing behavior. For exploratory prototypes, discovery can precede formal tests, but important learned behavior should become testable before release. Test-first here means acceptance tests from approved examples, at the level of observable behavior and scaled to risk, not unit tests for everything. Shape interfaces around how real callers use them, test through those public boundaries, and do not add indirection only to make code testable.
 
 **Predictive TDD:** Before executing a test, the agent states the expected result and reason. A surprising outcome becomes a diagnostic clue, not an invitation to change the assertion until it passes.
 
@@ -463,6 +463,8 @@ Use different *review perspectives*, not necessarily different simultaneous agen
 
 `Review the diff → CI passes → confirm environment and backups → approve deployment → deploy → run smoke tests → monitor → document result or roll back.`
 
+Rollback must stay possible: keep the previous version deployable, and its data compatible, until the new one is proven.
+
 For n8n, **creating/editing a draft workflow is not the same as publishing a schedule**. Maintain an explicit publication approval gate and verify destination credentials before activation. Likewise a green PR, a merged implementation issue or a completed project card alone does not establish production or release readiness.
 
 ## 9. The learning and continuity system
@@ -508,7 +510,7 @@ Repository knowledge and controls deteriorate unless somebody maintains them. Us
 | Every PR | Test deletions/weakening, coverage changes, docs affected by code changes | Flag discrepancies and propose a fix |
 | Weekly or biweekly | Outdated TODOs, flaky checks, dependency advisories, stale examples | Open an issue or draft PR |
 | Monthly | Verify `AGENTS.md` commands, ADR status, ownership, restore/runbook steps | Evidence-backed update proposal |
-| After incident | Why did checks miss this? What recurrence test is needed? | New fixture/test and reviewed runbook revision |
+| After an incident or hard-to-find bug | Why did checks miss this? What recurrence test is needed? | New fixture/test and reviewed runbook revision |
 
 **Record the schedule in the repository, not in memory.** A cadence that exists only in this playbook will be skipped. Write the project's chosen cadence, its owner and where reviews are filed into the Maintenance section of `AGENTS.md` (Template B). Record the last review and the next due date in `STATUS.md` (Template C). File each harness review (Template N) with the project's other work records: a dated `docs/reviews/YYYY-MM.md` for repository-only tracking, or a labeled issue or PR for a live tracker. A recorded schedule is still a reminder, not enforcement; add a scheduled issue or CI reminder only when the operating model justifies the automation (Scale it add-on 4a, Section 1).
 
