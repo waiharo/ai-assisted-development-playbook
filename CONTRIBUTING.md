@@ -2,6 +2,14 @@
 
 This is a documentation-first repository. Contributions should improve practical correctness, clarity, inspectability or reuse.
 
+## How to contribute
+
+- **Issues and suggestions are welcome.** Open an issue to report an error, ask a question or propose an improvement. Say which section is affected and, if you can, give one concrete example.
+- **Pull requests are by invitation.** The maintainer makes most changes, so the playbook stays consistent with its own review rules. If an issue leads to an invitation, follow the workflow below.
+- **Licensing of contributions.** By contributing, you agree that documentation you contribute is licensed under [CC BY 4.0](LICENSE) and code under the [MIT License](LICENSE-CODE), the same terms as the rest of the repository.
+
+The workflow below is how the maintainer and invited contributors propose changes.
+
 ## Proposed change workflow
 
 1. Read the existing issue/PR or plan; resume actionable owned work first. Open an issue or write a short proposal describing the problem and desired outcome if no existing record covers it.

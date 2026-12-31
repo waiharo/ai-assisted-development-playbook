@@ -138,6 +138,7 @@ def main() -> int:
                 'STATUS.md','docs/PUBLISHING.md','docs/decisions/0001-canonical-markdown.md',
                 'docs/decisions/0003-integrated-development-operating-model.md',
                 'docs/decisions/0004-plain-language-operating-models.md',
+                'LICENSE', 'LICENSE-CODE',
                 'docs/plans/v1.2-hybrid-development.md','docs/release-notes/v1.2.md',
                 '.github/workflows/validate.yml']
     if not BOOK.is_file():

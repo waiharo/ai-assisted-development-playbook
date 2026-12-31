@@ -6,6 +6,8 @@
 
 **Updated:** December 30, 2026
 
+**Licence:** © 2026 Kamau Waiharo. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); reuse and adapt with credit.
+
 **Audience:** Founders, product owners, non-technical builders, developers, and teams working with AI coding agents
 
 **Applies to:** Codex, Claude Code, GitHub Copilot, n8n automation projects, Python applications, web applications, and similar agent-assisted workflows

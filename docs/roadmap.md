@@ -9,6 +9,8 @@ The current goal is to publish and maintain one reviewed, practical playbook. Us
 - [x] Verify the GitHub Actions validation on `main` for v1.1.
 - [x] Publish [v1.1 GitHub Release](https://github.com/waiharo/ai-assisted-development-playbook/releases/tag/v1.1) with reviewed Markdown, Word and PDF attachments.
 - [x] Publish [v1.2 GitHub Release](https://github.com/waiharo/ai-assisted-development-playbook/releases/tag/v1.2) on December 23, 2026 (Africa/Nairobi), with all three approved assets verified by downloaded SHA-256 hashes and v1.1 preserved.
+- [x] Choose licences: CC BY 4.0 for documentation, MIT for code ([ADR 0002](decisions/0002-license-pending.md)).
+- [ ] Make the repository public and turn on branch protection and secret scanning (owner).
 - [x] Publish [v1.3 GitHub Release](https://github.com/waiharo/ai-assisted-development-playbook/releases/tag/v1.3) on December 30, 2026 (Africa/Nairobi), with all three approved assets verified by downloaded SHA-256 hashes and v1.1 and v1.2 preserved.
 
 ## v1.2 delivered scope

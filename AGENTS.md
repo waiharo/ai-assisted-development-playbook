@@ -32,7 +32,7 @@ Maintain a clear, well-sourced, practical playbook for AI-assisted software deve
 
 - Never silently alter or delete approved behavioral requirements, templates or citations.
 - Never introduce credentials, secret tokens or private data.
-- Do not publish a GitHub Release, change repository visibility, add a license, rewrite tags, alter protected branches, or merge a PR without explicit authorization.
+- Do not publish a GitHub Release, change repository visibility, add or change a license, rewrite tags, alter protected branches, or merge a PR without explicit authorization.
 - Keep source in Markdown. Do not commit PDF/DOCX binaries or historical duplicates as another canonical source.
 - Do not weaken validation checks merely to obtain green results; explain and get review for contract/test changes. Do not treat an AI review or old check as approval of a new head.
 - An instruction file is guidance, not a security boundary; use GitHub permissions and CI for enforcement.
