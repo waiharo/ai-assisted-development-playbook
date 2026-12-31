@@ -44,4 +44,4 @@ A practical operating framework for building reliable, scalable software with AI
 
 **No public reuse license has been selected.** Until a license is approved, no permission to reuse beyond applicable law should be assumed. See [docs/decisions/0002-license-pending.md](docs/decisions/0002-license-pending.md).
 
-The playbook includes attributions to GitLab's AI-assisted development handbook, the Dave Farley and EXACT Coding interviews supplied for the research, the `n8n-job-monitor` case study and the Speaking Coach handoff design case. This is an independent synthesis, not an official GitLab publication.
+The playbook draws on GitLab's AI-Assisted Development Playbook and on ideas from Dave Farley and an EXACT Coding interview; see its Sources and attribution section. Its worked examples are illustrative composites, not records of specific projects. This is an independent synthesis, not an official GitLab publication.

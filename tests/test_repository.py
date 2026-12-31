@@ -129,7 +129,7 @@ def make_v13() -> str:
         if letter == 'R':
             out += [f'| W{n:02} | given | expected |' for n in range(1, 11)]
     out += ['# Appendix C — Worked examples\n',
-            '### Worked example: Impromptu Speaking Coach handoff', pad]
+            '### Worked example: tracked product handoff', pad]
     return '\n'.join(out) + '\n'
 
 
@@ -194,8 +194,8 @@ class V13ContractTests(unittest.TestCase):
         altered = make_v13().replace('| Coordination |', '| Continuity |', 1)
         self.assertTrue(any('Coordination row' in x for x in self.errors(altered)))
 
-    def test_speaking_coach_outside_appendix_c_is_caught(self):
-        heading = '### Worked example: Impromptu Speaking Coach handoff'
+    def test_worked_example_outside_appendix_c_is_caught(self):
+        heading = '### Worked example: tracked product handoff'
         text = make_v13().replace(heading + '\n', '', 1)
         altered = text.replace('### Version history', '### Version history\n' + heading, 1)
         self.assertTrue(any('Appendix C' in x for x in self.errors(altered)))

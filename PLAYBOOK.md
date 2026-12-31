@@ -24,7 +24,7 @@
 
 The following are *recommended practices*, not mandatory bureaucracy. Scale the process to the risk and complexity of the task.
 
-**What changed in v1.3:** A simpler core. Guidance for parallel work and tracked projects moves to Appendix A, templates to Appendix B and the Speaking Coach design case to Appendix C. The four operating models get plain names (Try it, Keep it, Grow it, Scale it) and absorb the former six-stage roadmap. A Non-negotiables box states the repeated rules once. No rule is removed; see the version history.
+**What changed in v1.3:** A simpler core. Guidance for parallel work and tracked projects moves to Appendix A, templates to Appendix B and a worked design case to Appendix C. The four operating models get plain names (Try it, Keep it, Grow it, Scale it) and absorb the former six-stage roadmap. A Non-negotiables box states the repeated rules once. No rule is removed; see the version history.
 
 ## Guide at a glance
 
@@ -34,7 +34,7 @@ The following are *recommended practices*, not mandatory bureaucracy. Scale the 
 | **Part II — Adoption guide** | Rollout plan, anti-patterns, scorecards, glossary | Applying the framework over time |
 | **Appendix A — Scaling to parallel work** | Information ownership for tracked projects, issue lifecycle and claims, tracker outage and reconciliation, workflow rehearsal, coordination readiness | A project reaches Grow it or Scale it, or more than one agent or person works at once |
 | **Appendix B — Copy-ready templates** | Templates A–R, split into a starter set and an add-later set | Starting a repo or instructing an agent |
-| **Appendix C — Worked examples** | Speaking Coach design case | Seeing a tracked operating model applied |
+| **Appendix C — Worked examples** | A tracked product handoff (design case) | Seeing a tracked operating model applied |
 
 # Part I — The operating framework
 
@@ -672,10 +672,9 @@ A project is genuinely AI-ready when a new agent can **orient**, **resume or sel
 ### Sources and attribution
 
 - [GitLab Engineering — AI-Assisted Development Playbook](https://handbook.gitlab.com/handbook/engineering/workflow/ai-assisted-development/), consulted December 1, 2026 (GitLab's harness, tests, autonomy and maintenance models). GitLab also describes working styles from **Baseline** (autocomplete) through **Pair**, **Conductor** (one-task execution), **Orchestrator** (parallel agent work) to **Harness** (more agent execution under mature controls); these are descriptions of working styles, not levels every project should reach.
-- `n8n-job-monitor` GitHub repository (example of contract-first workflows, milestone evidence, operational runbooks, and safe publication controls).
-- Supplied Dave Farley transcript discussing executable specifications and acceptance-test-driven development.
-- Supplied EXACT Coding interview transcript discussing example mapping, predictive TDD, refactoring and experimental evaluation.
-- Impromptu Speaking Coach Codex handoff v1.2 (December 18, 2026), internal design case; offline handoff validation is distinct from implementing or operating the product.
+- Ideas from Dave Farley's talks and interviews on executable specifications and acceptance-test-driven development.
+- Ideas from an EXACT Coding interview on example mapping, predictive TDD, refactoring and experimental evaluation.
+- The worked examples (vacancy monitoring in Section 6, the tracked product handoff in Appendix C) are illustrative composites, not records of specific projects.
 - GitHub Docs, [About Projects](https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects), [Creating issue dependencies](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-issue-dependencies), [About protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches), and [Status checks](https://docs.github.com/en/pull-requests/reference/status-checks), consulted December 19, 2026. Verify current repository-specific capabilities and permissions during setup.
 
 **Interpretation:** This playbook is a practical synthesis, not an official GitLab standard or a formally validated methodology. In particular, hard test-first rules should be applied proportionately; a passing suite is only evidence for covered scenarios; and autonomy requires independent controls, not merely well-written prompts.
@@ -1329,16 +1328,16 @@ A simulation or successful CI alone does not certify actual enforcement.
 
 # Appendix C — Worked examples
 
-### Worked example: Impromptu Speaking Coach handoff (design case)
+### Worked example: tracked product handoff (design case)
 
-The Speaking Coach v1.2 handoff is a planned adaptive speaking practice system with portable skill/plugin packaging, modular coaching and storage boundaries, an authenticated Google Sheets integration, behavioral evaluations and privacy-aware learner records. It selected Model 3 (Grow it) because the committed V1 scope crosses multiple dependencies and requires continuity across sessions, verified integration and future releases.
+This illustrative design case describes a planned learning app handed from a planning session to the coding agents that will build it. The app has modular feature and storage boundaries, one third-party data integration, behavior checks on its recommendations and private user records. It uses Grow it (model 3) because the committed first release crosses several dependencies and needs continuity across sessions, verified integration and further releases.
 
 | Decision | Application in the handoff |
 | --- | --- |
-| Separate product and development planning | Six product build slices, four release milestones, and development stages 1–3 initially, with stages 4–6 deferred (in v1.3 terms: Grow it, with the Scale it add-ons deferred) |
-| One work record | 23 V1 child issues, prerequisites and one private Project with roadmap, backlog, board, blocked-work and release views; initial seed used only for provisioning |
-| Agent continuity | Resume owned issue/PR before taking the next Ready item; keep issue/PR checkpoints and reconcile an offline journal |
-| Evidence at distinct levels | 40 product acceptance scenarios, separate GitHub setup checks and ten operating scenarios; verified release requires real Google Sheets behavior and owner decision |
-| Portability and safety | Domain contracts separate from provider adapters; private learner history excluded from development bundles; runtime artifacts built from shared source |
+| Separate product and development planning | Product build slices and release milestones on the product roadmap; Grow it adopted now, with the Scale it add-ons deferred until evidence justifies them |
+| One work record | One child issue per first-release slice, with prerequisites, in one tracker with roadmap, backlog, board, blocked-work and release views; the initial issue seed is used only to set up the tracker |
+| Agent continuity | Resume the owned issue or PR before taking the next Ready item; keep issue and PR checkpoints and reconcile an offline journal |
+| Evidence at distinct levels | Product acceptance scenarios, separate tracker-setup checks and workflow rehearsals (W01–W10); a verified release requires real integration behavior and an owner decision |
+| Portability and safety | Domain contracts separate from provider adapters; private user history excluded from development bundles; runtime artifacts built from shared source |
 
-The handoff was checked offline against its reference, fixtures and design inventory. Live GitHub provisioning, product implementation, real agent continuity and integration outcomes were pending at handoff. Use this example as a concrete design pattern to trial, with no inference of proven delivery performance. It complements the n8n job-monitor example in Section 6.
+Checking a handoff like this offline, against its reference, fixtures and design inventory, shows the plan is consistent, not that delivery works: tracker setup, implementation, real agent continuity and integration outcomes still have to be demonstrated. Use it as a design pattern to trial, with no inference of proven delivery performance. It complements the vacancy-monitoring example in Section 6.
