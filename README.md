@@ -8,7 +8,7 @@ The playbook is for founders, product owners, non-technical builders, developers
 
 ## Read it
 
-- Download the latest edition as PDF, Word or Markdown from the [v1.3 release](https://github.com/waiharo/ai-assisted-development-playbook/releases/tag/v1.3).
+- Download the latest edition as PDF, Word or Markdown from the [v1.4 release](https://github.com/waiharo/ai-assisted-development-playbook/releases/tag/v1.4).
 - Read the source, [PLAYBOOK.md](PLAYBOOK.md). The maintainer builds the release downloads from it.
 
 ## Where to start

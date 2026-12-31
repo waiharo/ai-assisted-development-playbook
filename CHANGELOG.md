@@ -4,7 +4,11 @@ This file records approved **document editions**, not every repository maintenan
 
 ## [Unreleased]
 
-Source changes merged after the v1.3 release, forming the v1.4 source edition (December 31, 2026). Not published; a release requires separate owner approval. Proposed classification: minor (expanded sections and Templates I and N; no rule removed). Draft notes: [v1.4 release notes](docs/release-notes/v1.4.md).
+No changes yet.
+
+## [1.4] - 2026-12-31
+
+Approved source edition dated 2026-12-31. Published privately on 2026-12-31 (Africa/Nairobi) with verified Markdown, Word and PDF assets; see the [publication evidence](docs/release-notes/v1.4.md). Classification: minor (expanded sections and Templates I and N; no rule removed).
 
 - The edition label becomes v1.4, dated December 31, 2026, with a "What changed in v1.4" summary and a version history row. The validator now accepts only the v1.4 label; the structural checks are unchanged.
 
@@ -70,6 +74,7 @@ Approved source edition dated 2026-12-19. Published privately on 2026-12-23 (Afr
 
 - Initial playbook covering operating principles, repository architecture, nine-phase workflow, verification, autonomy, handoffs, runbooks and templates A–J.
 
+[1.4]: https://github.com/waiharo/ai-assisted-development-playbook/releases/tag/v1.4
 [1.3]: https://github.com/waiharo/ai-assisted-development-playbook/releases/tag/v1.3
 [1.2]: https://github.com/waiharo/ai-assisted-development-playbook/releases/tag/v1.2
 [1.1]: https://github.com/waiharo/ai-assisted-development-playbook/compare/v1.0...v1.1
