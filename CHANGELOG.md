@@ -10,6 +10,7 @@ Source changes merged after the v1.3 release. Not published; a release requires 
 - Section 9 adds "Keep an index of lessons, not a second copy": link each promoted lesson to its cause, list it in the harness review, and label lesson PRs where a tracker is used.
 - Template N gains a "Lessons promoted since last review" table.
 - Section 9's maintenance text replaces a stale reference to adoption stages with the Scale it add-on 4a.
+- Template I (Definition of Done) adds two refactoring checks: stay within the slice and change no behavior, and keep refactor commits separate from behavior changes, deferring larger restructuring.
 
 ## [1.3] - 2026-12-30
 

@@ -1048,6 +1048,8 @@ Date: [date]
 - [ ] Tests detect missing or broken behavior (red where applicable).
 - [ ] Focused, contract, integration and regression checks appropriate to risk pass.
 - [ ] No protected acceptance tests were silently weakened.
+- [ ] Refactoring stayed within code touched by this slice and changed no behavior: the same tests pass, and none were edited or removed to make it pass.
+- [ ] Refactor commits are separate from behavior changes; larger restructuring was deferred to its own planned change.
 - [ ] Data, secrets, permissions, error handling and operational impact were reviewed.
 - [ ] Changes are reviewable, appropriately scoped and reversible.
 - [ ] Evidence, limitations and unresolved risks are documented.
